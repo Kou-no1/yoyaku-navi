@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>要約ナビ｜5ステップで要約マスター</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;background:linear-gradient(160deg,#FFF9F0 0%,#F0F9FF 100%);color:#374151}
+button{cursor:pointer;border:none;font-family:inherit}
+input,select,textarea{font-family:inherit;box-sizing:border-box}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#f1f1f1}::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+
+@keyframes cfFall{0%{transform:translateY(-30px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(800deg);opacity:0}}
+.cfp{position:fixed;top:-30px;pointer-events:none;z-index:9999;animation:cfFall linear forwards}
+
+@keyframes popIn{0%{transform:scale(0.7);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.pop-in{animation:popIn 0.3s cubic-bezier(0.34,1.4,0.64,1) forwards}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.slide-up{animation:slideUp 0.3s ease forwards}
+
+@keyframes medalSpin{0%{transform:rotateY(0) scale(0.3);opacity:0}60%{transform:rotateY(360deg) scale(1.15)}100%{transform:rotateY(720deg) scale(1);opacity:1}}
+.medal{animation:medalSpin 1s cubic-bezier(0.34,1.2,0.64,1) forwards}
+
+.chunk{transition:all 0.15s ease;user-select:none}
+.chunk:hover{transform:scale(1.04)}
+.sent{transition:all 0.15s ease;user-select:none}
+.sent:hover{background:#FFF3D6!important}
+
+@media print{
+  .no-print{display:none!important}
+  body{background:white!important}
+  .print-sheet{display:block!important}
+  @page{size:A4 portrait;margin:18mm}
+}
+.print-sheet{display:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useMemo,useCallback,useEffect}=React;
+
+/* ══════════ 教材データ（オリジナル書き下ろし） ══════════ */
+const TEXTS=[
+{
+  id:'tsubame',title:'ツバメのすのひみつ',level:1,levelLabel:'★ やさしい',target:50,
+  paragraphs:[
+    {role:'はじめ',sentences:[
+      {chunks:['ツバメは、','春になると','南の国から','日本に','やってくる','鳥です。'],isKey:true},
+      {chunks:['人の家の','のき下に','巣を作ることで、','よく','知られています。'],isKey:false},
+    ]},
+    {role:'おわり',sentences:[
+      {chunks:['ツバメが','人の近くに','巣を作るのは、','てきから','卵やひなを','守るためです。'],isKey:true},
+      {chunks:['カラスやヘビは','人をこわがるので、','人がいる場所には','近づきにくいのです。'],isKey:false},
+    ]},
+  ],
+  modelAnswer:'ツバメは春に日本にやってくる鳥で、てきから卵やひなを守るために、人の近くに巣を作る。',
+},
+{
+  id:'dango',title:'ダンゴムシのひみつ',level:2,levelLabel:'★★ ふつう',target:90,
+  paragraphs:[
+    {role:'はじめ',sentences:[
+      {chunks:['ダンゴムシは、','公園や庭の','石の下などで','見られる','小さな生き物です。'],isKey:false},
+      {chunks:['さわると','体を丸めることで','知られています。'],isKey:false},
+      {chunks:['実は、','ダンゴムシには、','おどろくような','ひみつが','いくつもあります。'],isKey:true},
+    ]},
+    {role:'中',sentences:[
+      {chunks:['まず、','ダンゴムシは、','こん虫のなかまではなく、','エビやカニと同じ','「こうかく類」の','なかまです。'],isKey:true},
+      {chunks:['そのしょうこに、','あしの数は','十四本も','あります。'],isKey:false},
+      {chunks:['こん虫のあしは','六本なので、','まったくちがう','生き物だと','分かります。'],isKey:false},
+    ]},
+    {role:'中',sentences:[
+      {chunks:['また、','ダンゴムシには、','かべにぶつかると','右、左、右、左と、','こうごに曲がる','性質があります。'],isKey:true},
+      {chunks:['この動きを','くり返すことで、','てきから','速くにげられると','考えられています。'],isKey:false},
+    ]},
+    {role:'おわり',sentences:[
+      {chunks:['このように、','ダンゴムシは、','小さな体に','たくさんのひみつを','もった生き物です。'],isKey:true},
+      {chunks:['身近な生き物でも、','調べてみると、','新しい発見が','あるのです。'],isKey:false},
+    ]},
+  ],
+  modelAnswer:'ダンゴムシはこん虫ではなく、エビやカニと同じこうかく類のなかまである。かべにぶつかるとこうごに曲がる性質もある。このように、ダンゴムシは小さな体にたくさんのひみつをもった生き物だ。',
+},
+{
+  id:'asagohan',title:'朝ごはんのはたらき',level:3,levelLabel:'★★★ チャレンジ',target:100,
+  paragraphs:[
+    {role:'はじめ',sentences:[
+      {chunks:['みなさんは、','毎朝、','朝ごはんを','食べていますか。'],isKey:false},
+      {chunks:['「時間がない」と言って、','食べない人も','いるかもしれません。'],isKey:false},
+      {chunks:['しかし、','朝ごはんには、','一日を元気にすごすための','大切なはたらきが','あります。'],isKey:true},
+    ]},
+    {role:'中',sentences:[
+      {chunks:['一つ目は、','ねむっていた脳を','目覚めさせる','はたらきです。'],isKey:true},
+      {chunks:['脳のエネルギーになるのは、','ごはんやパンに','ふくまれる','「ぶどう糖」です。'],isKey:false},
+      {chunks:['朝ごはんを食べると','脳が働き始め、','勉強に','集中できるように','なります。'],isKey:false},
+    ]},
+    {role:'中',sentences:[
+      {chunks:['二つ目は、','体温を上げる','はたらきです。'],isKey:true},
+      {chunks:['食べ物を','消化するときに、','体の中で','熱が生まれます。'],isKey:false},
+      {chunks:['体温が上がると、','体がよく動くように','なります。'],isKey:false},
+    ]},
+    {role:'おわり',sentences:[
+      {chunks:['このように、','朝ごはんは、','脳と体のスイッチを入れる','大切な役わりを','しています。'],isKey:true},
+      {chunks:['毎日しっかり食べて、','元気に一日を','始めましょう。'],isKey:false},
+    ]},
+  ],
+  modelAnswer:'朝ごはんには大切なはたらきがある。一つ目は、ねむっていた脳を目覚めさせるはたらき。二つ目は、体温を上げるはたらきだ。このように、朝ごはんは脳と体のスイッチを入れる大切な役わりをしている。',
+},
+];
+
+const ROLES=['はじめ','中','おわり'];
+const ROLE_COLORS={'はじめ':'#FF9F43','中':'#54A0FF','おわり':'#10AC84','？':'#CBD5E1'};
+const STEP_INFO=[
+  {label:'よむ',emoji:'📖',color:'#FF9F43',desc:'文章を読んで、組み立てをつかもう'},
+  {label:'えらぶ',emoji:'👆',color:'#54A0FF',desc:'各だんらくの中心文をえらぼう'},
+  {label:'けずる',emoji:'✂️',color:'#EE5A6F',desc:'いらない言葉をけずろう'},
+  {label:'つなぐ',emoji:'🔗',color:'#A55EEA',desc:'残った言葉をつないで書こう'},
+  {label:'たしかめる',emoji:'✅',color:'#10AC84',desc:'チェックして仕上げよう'},
+];
+const TSUNAGI=['また、','さらに、','一つ目は','二つ目は','このように、','つまり、'];
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ══ カスタム文章パーサー ══ */
+function parseCustom(raw){
+  const paras=raw.split(/\n+/).map(p=>p.trim()).filter(Boolean);
+  if(!paras.length)return null;
+  return{
+    id:'custom',title:'先生の文章',level:0,levelLabel:'カスタム',target:100,custom:true,
+    paragraphs:paras.map(p=>{
+      const sents=(p.match(/[^。！？]+[。！？]?/g)||[p]).map(s=>s.trim()).filter(Boolean);
+      return{role:null,sentences:sents.map(s=>({
+        chunks:(s.match(/[^、。！？]+[、。！？]?/g)||[s]),
+        isKey:null,
+      }))};
+    }),
+    modelAnswer:null,
+  };
+}
+
+/* ══ 紙吹雪 ══ */
+function Confetti({show}){
+  const[ps,setPs]=useState([]);
+  useEffect(()=>{
+    if(!show){setPs([]);return}
+    const colors=['#FF9F43','#54A0FF','#EE5A6F','#A55EEA','#10AC84','#FECA57'];
+    setPs(Array.from({length:80}).map((_,i)=>({id:i,left:Math.random()*100,delay:Math.random()*1,dur:2.5+Math.random()*2,color:colors[i%6],size:7+Math.random()*10,circle:Math.random()>.5})));
+    const t=setTimeout(()=>setPs([]),6000);return()=>clearTimeout(t);
+  },[show]);
+  return(<>{ps.map(p=><div key={p.id} className="cfp" style={{left:`${p.left}%`,width:p.size,height:p.size,backgroundColor:p.color,borderRadius:p.circle?'50%':'3px',animationDuration:`${p.dur}s`,animationDelay:`${p.delay}s`}}/>)}</>);
+}
+
+/* ══ ステップ進行バー ══ */
+function StepBar({current,maxReached,onJump}){
+  return(
+    <div className="no-print" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:0,padding:'8px 4px',flexWrap:'wrap'}}>
+      {STEP_INFO.map((s,i)=>(
+        <React.Fragment key={i}>
+          {i>0&&<div style={{width:'clamp(12px,3vw,32px)',height:3,background:i<=maxReached?s.color:'#E5E7EB',borderRadius:2,margin:'0 2px'}}/>}
+          <button onClick={()=>i<=maxReached&&onJump(i)} disabled={i>maxReached}
+            style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2,background:'none',cursor:i<=maxReached?'pointer':'default',opacity:i>maxReached?0.35:1,padding:'2px 4px'}}>
+            <div style={{width:'clamp(34px,7vw,44px)',height:'clamp(34px,7vw,44px)',borderRadius:'50%',
+              background:i===current?s.color:i<current?`${s.color}33`:'#F3F4F6',
+              border:i===current?`3px solid ${s.color}`:`2px solid ${i<=maxReached?s.color+'66':'#E5E7EB'}`,
+              display:'flex',alignItems:'center',justifyContent:'center',fontSize:'clamp(14px,3.4vw,19px)',
+              boxShadow:i===current?`0 3px 12px ${s.color}55`:'none',transition:'all 0.2s'}}>
+              {s.emoji}
+            </div>
+            <span style={{fontSize:'clamp(8px,1.9vw,11px)',fontWeight:'800',color:i===current?s.color:'#9CA3AF'}}>{i+1} {s.label}</span>
+          </button>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+/* ══════════ メインアプリ ══════════ */
+function App(){
+  const[screen,setScreen]=useState('select'); // select | steps | done
+  const[textData,setTextData]=useState(null);
+  const[step,setStep]=useState(0);
+  const[maxReached,setMaxReached]=useState(0);
+  const[customRaw,setCustomRaw]=useState('');
+  const[target,setTarget]=useState(100);
+
+  /* ステップ別state */
+  const[roleGuess,setRoleGuess]=useState([]);   // step1: 段落ごとの推測役割
+  const[roleChecked,setRoleChecked]=useState(false);
+  const[keyChoice,setKeyChoice]=useState({});   // step2: {pIdx: sIdx}
+  const[keyChecked,setKeyChecked]=useState(false);
+  const[cut,setCut]=useState(new Set());        // step3: 削ったchunk id
+  const[summary,setSummary]=useState('');       // step4
+  const[checks,setChecks]=useState([false,false,false]); // step5
+  const[confetti,setConfetti]=useState(false);
+  const[name,setName]=useState('');
+
+  /* ── テキスト選択 ── */
+  const startText=(t)=>{
+    setTextData(t);setTarget(t.target);
+    setRoleGuess(t.paragraphs.map(()=>null));
+    setRoleChecked(false);setKeyChoice({});setKeyChecked(false);
+    setCut(new Set());setSummary('');setChecks([false,false,false]);
+    setStep(0);setMaxReached(0);setScreen('steps');
+  };
+  const startCustom=()=>{
+    const t=parseCustom(customRaw);
+    if(!t){alert('文章を入力してください');return}
+    startText(t);
+  };
+
+  /* ── step1: 役割タップ ── */
+  const cycleRole=(pi)=>{
+    if(roleChecked)return;
+    setRoleGuess(prev=>{
+      const next=[...prev];
+      const cur=next[pi];
+      const idx=cur===null?-1:ROLES.indexOf(cur);
+      next[pi]=ROLES[(idx+1)%ROLES.length];
+      return next;
+    });
+  };
+  const roleAllSet=roleGuess.every(r=>r!==null);
+  const roleCorrect=textData&&!textData.custom&&roleGuess.every((r,i)=>r===textData.paragraphs[i].role);
+
+  /* ── step2: 中心文選択 ── */
+  const pickSentence=(pi,si)=>{
+    setKeyChecked(false);
+    setKeyChoice(prev=>({...prev,[pi]:si}));
+  };
+  const keyAllPicked=textData&&textData.paragraphs.every((_,i)=>keyChoice[i]!==undefined);
+  const keyMatch=textData&&!textData.custom&&textData.paragraphs.map((p,pi)=>p.sentences[keyChoice[pi]]?.isKey===true);
+
+  /* ── step3: chunk削り ── */
+  const toggleCut=(id)=>{
+    setCut(prev=>{const s=new Set(prev);s.has(id)?s.delete(id):s.add(id);return s});
+  };
+  /* 選ばれた中心文のchunk一覧 */
+  const keyChunks=useMemo(()=>{
+    if(!textData)return[];
+    return textData.paragraphs.flatMap((p,pi)=>{
+      const si=keyChoice[pi];
+      if(si===undefined)return[];
+      return p.sentences[si].chunks.map((ch,ci)=>({id:`${pi}-${si}-${ci}`,text:ch,pi}));
+    });
+  },[textData,keyChoice]);
+  const remainText=keyChunks.filter(c=>!cut.has(c.id)).map(c=>c.text).join('');
+  const remainCount=remainText.length;
+
+  /* ── step4 ── */
+  const sumCount=summary.length;
+  const inRange=sumCount>=target*0.7&&sumCount<=target*1.15;
+  const countColor=sumCount===0?'#9CA3AF':inRange?'#10AC84':sumCount>target*1.15?'#EE5A6F':'#FF9F43';
+  const insertTsunagi=(w)=>setSummary(s=>s+w);
+
+  /* ── step5 ── */
+  const allChecked=checks.every(Boolean)&&inRange;
+  const finish=async()=>{
+    setConfetti(true);setScreen('done');
+    setTimeout(()=>setConfetti(false),6000);
+  };
+
+  const goNext=()=>{
+    const n=Math.min(step+1,4);
+    setStep(n);setMaxReached(m=>Math.max(m,n));
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  const goBack=()=>{setStep(s=>Math.max(s-1,0));window.scrollTo({top:0,behavior:'smooth'})};
+
+  const info=STEP_INFO[step];
+
+  /* ナビボタンの活性条件 */
+  const canNext=
+    step===0?roleAllSet:
+    step===1?keyAllPicked:
+    step===2?true:
+    step===3?sumCount>0:
+    false;
+
+  /* ══════════ レンダリング ══════════ */
+
+  /* ── 文章選択画面 ── */
+  if(screen==='select')return(
+    <div style={{maxWidth:680,margin:'0 auto',padding:'24px 16px 48px'}}>
+      <div style={{textAlign:'center',marginBottom:24}}>
+        <div style={{fontSize:44,marginBottom:4}}>🧭</div>
+        <h1 style={{fontSize:'clamp(22px,5vw,32px)',fontWeight:'900',color:'#374151'}}>要約ナビ</h1>
+        <p style={{fontSize:13,color:'#9CA3AF',marginTop:4,fontWeight:'700'}}>5つのステップで、要約マスターになろう！</p>
+        <div style={{display:'flex',justifyContent:'center',gap:4,marginTop:12,flexWrap:'wrap'}}>
+          {STEP_INFO.map((s,i)=>(
+            <span key={i} style={{padding:'4px 10px',borderRadius:14,background:`${s.color}18`,color:s.color,fontSize:11,fontWeight:'800'}}>
+              {i+1} {s.emoji}{s.label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <h2 style={{fontSize:14,fontWeight:'800',color:'#6B7280',marginBottom:10}}>📚 れんしゅう用の文章をえらぼう</h2>
+      <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:28}}>
+        {TEXTS.map(t=>(
+          <button key={t.id} onClick={()=>startText(t)} className="pop-in"
+            style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 18px',borderRadius:18,background:'white',border:'2px solid #F3F4F6',boxShadow:'0 2px 10px rgba(0,0,0,0.05)',textAlign:'left',transition:'all 0.15s'}}>
+            <div>
+              <div style={{fontSize:16,fontWeight:'900',color:'#374151'}}>{t.title}</div>
+              <div style={{fontSize:11,color:'#9CA3AF',marginTop:2}}>目標 {t.target}字くらい ・ {t.paragraphs.length}だんらく</div>
+            </div>
+            <span style={{padding:'5px 12px',borderRadius:14,background:t.level===1?'#D1FAE5':t.level===2?'#FEF3C7':'#FFE4E6',color:t.level===1?'#065F46':t.level===2?'#92400E':'#9F1239',fontSize:12,fontWeight:'800',whiteSpace:'nowrap'}}>{t.levelLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 style={{fontSize:14,fontWeight:'800',color:'#6B7280',marginBottom:8}}>✏️ 先生の文章で練習する</h2>
+      <div style={{background:'white',borderRadius:18,padding:16,border:'2px solid #F3F4F6'}}>
+        <textarea value={customRaw} onChange={e=>setCustomRaw(e.target.value)} rows={6}
+          placeholder={"ここに文章を貼り付けてください。\nだんらくは改行で区切ってください。\n\n※ 教科書の文章を使うときは、授業の中だけで使いましょう。"}
+          style={{width:'100%',padding:'10px 12px',borderRadius:12,border:'2px solid #E5E7EB',fontSize:13,lineHeight:1.8,outline:'none',resize:'vertical'}}/>
+        <div style={{display:'flex',alignItems:'center',gap:10,marginTop:10,flexWrap:'wrap'}}>
+          <label style={{fontSize:12,color:'#6B7280',fontWeight:'700'}}>目標文字数：</label>
+          {[50,80,100,150].map(n=>(
+            <button key={n} onClick={()=>setTarget(n)} style={{padding:'4px 12px',borderRadius:12,background:target===n?'#A55EEA':'#F3F4F6',color:target===n?'white':'#6B7280',fontSize:12,fontWeight:'800'}}>{n}字</button>
+          ))}
+          <button onClick={startCustom} style={{marginLeft:'auto',padding:'8px 20px',borderRadius:14,background:'linear-gradient(135deg,#A55EEA,#8B5CF6)',color:'white',fontSize:13,fontWeight:'900',boxShadow:'0 3px 10px rgba(165,94,234,0.3)'}}>この文章でスタート →</button>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ── 完成画面 ── */
+  if(screen==='done')return(
+    <div style={{maxWidth:640,margin:'0 auto',padding:'32px 16px 48px',textAlign:'center'}}>
+      <Confetti show={confetti}/>
+      <div className="medal" style={{fontSize:80,marginBottom:8}}>🏅</div>
+      <h1 style={{fontSize:'clamp(22px,5vw,30px)',fontWeight:'900',color:'#374151'}}>要約 かんせい！</h1>
+      <p style={{fontSize:13,color:'#9CA3AF',marginTop:4,fontWeight:'700'}}>「{textData.title}」を {sumCount}字 にまとめたよ！</p>
+
+      <div className="slide-up" style={{background:'white',borderRadius:20,padding:'22px 20px',margin:'20px 0',border:'3px solid #10AC84',boxShadow:'0 6px 24px rgba(16,172,132,0.15)',textAlign:'left'}}>
+        <div style={{fontSize:11,fontWeight:'800',color:'#10AC84',marginBottom:8,letterSpacing:'0.05em'}}>わたしの要約（{sumCount}字）</div>
+        <p style={{fontSize:'clamp(15px,3.2vw,18px)',lineHeight:2,fontWeight:'700',color:'#1F2937'}}>{summary}</p>
+      </div>
+
+      {textData.modelAnswer&&(
+        <details style={{background:'#FFF7ED',borderRadius:16,padding:'14px 16px',marginBottom:20,textAlign:'left',border:'2px solid #FED7AA'}}>
+          <summary style={{fontSize:13,fontWeight:'800',color:'#C2410C',cursor:'pointer'}}>📖 れいの要約を見てみる（{textData.modelAnswer.length}字）</summary>
+          <p style={{fontSize:14,lineHeight:1.9,marginTop:10,color:'#7C2D12'}}>{textData.modelAnswer}</p>
+          <p style={{fontSize:11,color:'#C2410C',marginTop:8}}>※ 同じでなくても大丈夫。大事な言葉が入っていればOK！</p>
+        </details>
+      )}
+
+      <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}} className="no-print">
+        <button onClick={()=>{navigator.clipboard?.writeText(summary);alert('コピーしました！')}}
+          style={{padding:'10px 20px',borderRadius:14,background:'#54A0FF',color:'white',fontSize:13,fontWeight:'800'}}>📋 コピー</button>
+        <button onClick={()=>window.print()}
+          style={{padding:'10px 20px',borderRadius:14,background:'#10AC84',color:'white',fontSize:13,fontWeight:'800'}}>🖨 いんさつ</button>
+        <button onClick={()=>{setScreen('steps');setStep(4)}}
+          style={{padding:'10px 20px',borderRadius:14,background:'#F3F4F6',color:'#6B7280',fontSize:13,fontWeight:'800'}}>← 直す</button>
+        <button onClick={()=>setScreen('select')}
+          style={{padding:'10px 20px',borderRadius:14,background:'#F3F4F6',color:'#6B7280',fontSize:13,fontWeight:'800'}}>🏠 さいしょから</button>
+      </div>
+
+      {/* 印刷用シート */}
+      <div className="print-sheet" style={{textAlign:'left'}}>
+        <h2 style={{fontSize:18,borderBottom:'2px solid #333',paddingBottom:6,marginBottom:12}}>要約ワークシート</h2>
+        <p style={{fontSize:13,marginBottom:4}}>題名：「{textData.title}」</p>
+        <p style={{fontSize:13,marginBottom:16}}>　　年　　組　名前（{name||'　　　　　　　　'}）</p>
+        <div style={{border:'1.5px solid #333',borderRadius:8,padding:'14px 16px',minHeight:120}}>
+          <p style={{fontSize:15,lineHeight:2.2}}>{summary}</p>
+        </div>
+        <p style={{fontSize:12,marginTop:8,textAlign:'right'}}>文字数：{sumCount}字（目標 {target}字）</p>
+      </div>
+      <div className="no-print" style={{marginTop:14}}>
+        <input value={name} onChange={e=>setName(e.target.value)} placeholder="名前（いんさつ用・なくてもOK）"
+          style={{padding:'8px 14px',borderRadius:12,border:'2px solid #E5E7EB',fontSize:13,width:240,textAlign:'center'}}/>
+      </div>
+    </div>
+  );
+
+  /* ── ステップ画面 ── */
+  return(
+    <div style={{maxWidth:720,margin:'0 auto',padding:'10px 14px 90px'}}>
+      <Confetti show={confetti}/>
+
+      {/* ヘッダー */}
+      <div className="no-print" style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:2}}>
+        <button onClick={()=>setScreen('select')} style={{background:'none',fontSize:12,color:'#9CA3AF',fontWeight:'700'}}>← もどる</button>
+        <span style={{fontSize:12,fontWeight:'800',color:'#6B7280'}}>「{textData.title}」 目標 {target}字</span>
+      </div>
+
+      <StepBar current={step} maxReached={maxReached} onJump={setStep}/>
+
+      {/* ステップ見出し */}
+      <div className="slide-up" key={`head-${step}`} style={{background:`${info.color}14`,border:`2px solid ${info.color}44`,borderRadius:16,padding:'10px 16px',marginBottom:14,display:'flex',alignItems:'center',gap:10}}>
+        <span style={{fontSize:26}}>{info.emoji}</span>
+        <div>
+          <div style={{fontSize:15,fontWeight:'900',color:info.color}}>ステップ{step+1}：{info.label}</div>
+          <div style={{fontSize:11.5,color:'#6B7280',fontWeight:'700'}}>{info.desc}</div>
+        </div>
+      </div>
+
+      {/* ═══ STEP 1: よむ ═══ */}
+      {step===0&&(
+        <div className="slide-up">
+          <div style={{background:'#FFFBEB',borderRadius:12,padding:'8px 14px',marginBottom:12,fontSize:12,color:'#92400E',fontWeight:'700'}}>
+            💡 だんらくの左のラベルをタップして、「はじめ・中・おわり」を当てはめよう
+          </div>
+          {textData.paragraphs.map((p,pi)=>(
+            <div key={pi} style={{display:'flex',gap:10,marginBottom:12,alignItems:'flex-start'}}>
+              <button onClick={()=>cycleRole(pi)} style={{
+                flexShrink:0,width:64,padding:'8px 0',borderRadius:12,
+                background:roleGuess[pi]?`${ROLE_COLORS[roleGuess[pi]]}22`:'#F3F4F6',
+                border:`2px solid ${roleGuess[pi]?ROLE_COLORS[roleGuess[pi]]:'#E5E7EB'}`,
+                color:roleGuess[pi]?ROLE_COLORS[roleGuess[pi]]:'#9CA3AF',
+                fontSize:12,fontWeight:'900',
+              }}>
+                {roleGuess[pi]||'？'}
+                {roleChecked&&!textData.custom&&(
+                  <span style={{display:'block',fontSize:14}}>{roleGuess[pi]===p.role?'⭕':'❌'}</span>
+                )}
+              </button>
+              <div style={{flex:1,background:'white',borderRadius:14,padding:'12px 14px',border:'1.5px solid #F3F4F6',fontSize:'clamp(13px,3vw,15px)',lineHeight:2}}>
+                <span style={{fontSize:10,color:'#CBD5E1',fontWeight:'800'}}>だんらく{pi+1}　</span>
+                {p.sentences.map((s,si)=><span key={si}>{s.chunks.join('')}</span>)}
+              </div>
+            </div>
+          ))}
+          {!textData.custom&&roleAllSet&&!roleChecked&&(
+            <button onClick={()=>setRoleChecked(true)} style={{width:'100%',padding:'11px',borderRadius:14,background:'#FF9F43',color:'white',fontSize:14,fontWeight:'900'}}>こたえ合わせ！</button>
+          )}
+          {roleChecked&&(
+            <div className="pop-in" style={{padding:'10px 14px',borderRadius:12,background:roleCorrect?'#D1FAE5':'#FEF3C7',color:roleCorrect?'#065F46':'#92400E',fontSize:13,fontWeight:'800',textAlign:'center'}}>
+              {roleCorrect?'🎉 ぜんぶ正解！文章の組み立てがわかったね！':'おしい！「はじめ」は話題、「おわり」はまとめ。もう一度考えてみよう'}
+            </div>
+          )}
+          {textData.custom&&<p style={{fontSize:11,color:'#9CA3AF',textAlign:'center'}}>※ 先生の文章では自分で考えてラベルをつけよう（こたえ合わせはありません）</p>}
+        </div>
+      )}
+
+      {/* ═══ STEP 2: えらぶ ═══ */}
+      {step===1&&(
+        <div className="slide-up">
+          <div style={{background:'#EFF6FF',borderRadius:12,padding:'8px 14px',marginBottom:12,fontSize:12,color:'#1E40AF',fontWeight:'700'}}>
+            💡 各だんらくで「いちばん大事な文（中心文）」を1つタップしよう。中心文は、だんらくの<b>はじめ</b>か<b>おわり</b>にあることが多いよ
+          </div>
+          {textData.paragraphs.map((p,pi)=>(
+            <div key={pi} style={{marginBottom:14}}>
+              <div style={{fontSize:11,fontWeight:'800',color:'#9CA3AF',marginBottom:4}}>
+                だんらく{pi+1}{p.role&&<span style={{marginLeft:6,padding:'1px 8px',borderRadius:8,background:`${ROLE_COLORS[p.role]}22`,color:ROLE_COLORS[p.role]}}>{p.role}</span>}
+              </div>
+              <div style={{display:'flex',flexDirection:'column',gap:6}}>
+                {p.sentences.map((s,si)=>{
+                  const chosen=keyChoice[pi]===si;
+                  const showAns=keyChecked&&!textData.custom;
+                  return(
+                    <button key={si} className="sent" onClick={()=>pickSentence(pi,si)}
+                      style={{textAlign:'left',padding:'10px 14px',borderRadius:12,fontSize:'clamp(13px,3vw,15px)',lineHeight:1.9,
+                        background:chosen?'#DBEAFE':'white',
+                        border:chosen?'2.5px solid #54A0FF':'1.5px solid #F3F4F6',
+                        fontWeight:chosen?'800':'500',color:'#374151',position:'relative'}}>
+                      {chosen&&<span style={{position:'absolute',top:-9,left:10,background:'#54A0FF',color:'white',fontSize:10,fontWeight:'900',padding:'1px 8px',borderRadius:8}}>中心文！</span>}
+                      {s.chunks.join('')}
+                      {showAns&&s.isKey&&<span style={{marginLeft:6}}>⭐</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          {!textData.custom&&keyAllPicked&&!keyChecked&&(
+            <button onClick={()=>setKeyChecked(true)} style={{width:'100%',padding:'11px',borderRadius:14,background:'#54A0FF',color:'white',fontSize:14,fontWeight:'900'}}>ヒントを見る（⭐＝先生のおすすめ）</button>
+          )}
+          {keyChecked&&(
+            <div className="pop-in" style={{padding:'10px 14px',borderRadius:12,background:'#EFF6FF',color:'#1E40AF',fontSize:12.5,fontWeight:'700',textAlign:'center'}}>
+              {keyMatch.every(Boolean)?'🎉 ぜんぶ先生のおすすめと同じ！すばらしい！':'⭐マークが先生のおすすめだよ。ちがう文をえらんでいても、理由が言えればOK！変えたい人は選び直してね'}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══ STEP 3: けずる ═══ */}
+      {step===2&&(
+        <div className="slide-up">
+          <div style={{background:'#FFF1F2',borderRadius:12,padding:'8px 14px',marginBottom:8,fontSize:12,color:'#9F1239',fontWeight:'700'}}>
+            ✂️ いらない言葉をタップしてけずろう（もう一度タップでもどせる）<br/>
+            <span style={{fontSize:11,opacity:0.85}}>けずれるもの → 「たとえば」の話・かざり言葉・くり返し　／　残すもの → だれが・何が・どうした</span>
+          </div>
+          <div style={{display:'flex',justifyContent:'flex-end',marginBottom:8}}>
+            <span style={{fontSize:12,fontWeight:'800',color:remainCount<=target*1.3?'#10AC84':'#EE5A6F'}}>
+              のこり {remainCount}字 ／ 目標 {target}字くらい
+            </span>
+          </div>
+          <div style={{background:'white',borderRadius:16,padding:'16px 14px',border:'1.5px solid #F3F4F6',display:'flex',flexWrap:'wrap',gap:6,lineHeight:1.7}}>
+            {keyChunks.map(c=>{
+              const isCut=cut.has(c.id);
+              return(
+                <button key={c.id} className="chunk" onClick={()=>toggleCut(c.id)}
+                  style={{padding:'5px 9px',borderRadius:10,fontSize:'clamp(13px,3vw,15px)',fontWeight:'700',
+                    background:isCut?'#F3F4F6':'#FFF7ED',
+                    border:isCut?'1.5px dashed #D1D5DB':'1.5px solid #FED7AA',
+                    color:isCut?'#C0C4CC':'#7C2D12',
+                    textDecoration:isCut?'line-through':'none',
+                    opacity:isCut?0.55:1}}>
+                  {c.text}
+                </button>
+              );
+            })}
+          </div>
+          <p style={{fontSize:11,color:'#9CA3AF',marginTop:8,textAlign:'center'}}>けずりすぎても大丈夫。次のステップで自分の言葉でつなげるよ</p>
+        </div>
+      )}
+
+      {/* ═══ STEP 4: つなぐ ═══ */}
+      {step===3&&(
+        <div className="slide-up">
+          <div style={{background:'#F5F3FF',borderRadius:12,padding:'8px 14px',marginBottom:10,fontSize:12,color:'#5B21B6',fontWeight:'700'}}>
+            🔗 残った言葉を見ながら、要約文を書こう。つなぎ言葉を使うと読みやすくなるよ
+          </div>
+
+          {/* 残った言葉（参照用） */}
+          <div style={{background:'#FFFBEB',borderRadius:14,padding:'10px 12px',marginBottom:10,border:'1.5px solid #FDE68A'}}>
+            <div style={{fontSize:10,fontWeight:'800',color:'#92400E',marginBottom:6}}>📌 のこした言葉（見ながら書こう）</div>
+            <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
+              {keyChunks.filter(c=>!cut.has(c.id)).map(c=>(
+                <span key={c.id} style={{padding:'3px 8px',borderRadius:8,background:'white',fontSize:12,fontWeight:'700',color:'#7C2D12',border:'1px solid #FED7AA'}}>{c.text}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* つなぎ言葉 */}
+          <div style={{display:'flex',gap:5,flexWrap:'wrap',marginBottom:8}}>
+            <span style={{fontSize:11,color:'#9CA3AF',fontWeight:'700',alignSelf:'center'}}>つなぎ言葉：</span>
+            {TSUNAGI.map(w=>(
+              <button key={w} onClick={()=>insertTsunagi(w)} style={{padding:'4px 10px',borderRadius:10,background:'#EDE9FE',color:'#6D28D9',fontSize:12,fontWeight:'800'}}>{w}</button>
+            ))}
+          </div>
+
+          <textarea value={summary} onChange={e=>setSummary(e.target.value)} rows={6}
+            placeholder="ここに要約文を書こう。&#10;文の終わりは「〜だ。」「〜である。」にそろえると、ひきしまった文になるよ。"
+            style={{width:'100%',padding:'14px',borderRadius:16,border:`2.5px solid ${countColor}`,fontSize:'clamp(14px,3.4vw,16px)',lineHeight:2,outline:'none',resize:'vertical',transition:'border-color 0.3s'}}/>
+
+          {/* 文字数ゲージ */}
+          <div style={{marginTop:8}}>
+            <div style={{display:'flex',justifyContent:'space-between',fontSize:12,fontWeight:'800',marginBottom:3}}>
+              <span style={{color:countColor}}>{sumCount}字{sumCount>target*1.15?'（ちょっと長いかも）':inRange?'（いいかんじ！）':sumCount>0?'（もう少し書けるよ）':''}</span>
+              <span style={{color:'#9CA3AF'}}>目標 {target}字</span>
+            </div>
+            <div style={{height:8,borderRadius:4,background:'#F3F4F6',overflow:'hidden'}}>
+              <div style={{height:'100%',borderRadius:4,background:countColor,width:`${Math.min(sumCount/(target*1.3)*100,100)}%`,transition:'all 0.3s'}}/>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ═══ STEP 5: たしかめる ═══ */}
+      {step===4&&(
+        <div className="slide-up">
+          <div style={{background:'white',borderRadius:16,padding:'14px 16px',border:'1.5px solid #F3F4F6',marginBottom:14}}>
+            <div style={{fontSize:11,fontWeight:'800',color:'#10AC84',marginBottom:6}}>あなたの要約（{sumCount}字）</div>
+            <p style={{fontSize:'clamp(14px,3.4vw,16px)',lineHeight:2,fontWeight:'700'}}>{summary||'（まだ書かれていません。ステップ4にもどって書こう）'}</p>
+          </div>
+
+          <div style={{fontSize:13,fontWeight:'800',color:'#374151',marginBottom:8}}>✅ さいごのチェック！ぜんぶ当てはまったら完成</div>
+          {[
+            '大事な言葉（キーワード）が入っている',
+            '「何が・どうした」が伝わる文になっている',
+            '自分の感想（おもしろい、すごい等）を入れていない',
+          ].map((label,i)=>(
+            <label key={i} style={{display:'flex',alignItems:'center',gap:10,padding:'11px 14px',borderRadius:14,background:checks[i]?'#D1FAE5':'white',border:checks[i]?'2px solid #10AC84':'1.5px solid #F3F4F6',marginBottom:7,cursor:'pointer',transition:'all 0.2s'}}>
+              <input type="checkbox" checked={checks[i]} onChange={e=>setChecks(prev=>prev.map((c,j)=>j===i?e.target.checked:c))} style={{width:19,height:19,accentColor:'#10AC84'}}/>
+              <span style={{fontSize:13.5,fontWeight:'700',color:checks[i]?'#065F46':'#6B7280'}}>{label}</span>
+            </label>
+          ))}
+          <div style={{display:'flex',alignItems:'center',gap:10,padding:'11px 14px',borderRadius:14,background:inRange?'#D1FAE5':'#FEF3C7',border:`2px solid ${inRange?'#10AC84':'#F59E0B'}`,marginBottom:16}}>
+            <span style={{fontSize:18}}>{inRange?'⭕':'📏'}</span>
+            <span style={{fontSize:13.5,fontWeight:'700',color:inRange?'#065F46':'#92400E'}}>
+              文字数チェック：{sumCount}字{inRange?'（目標どおり！）':`（目標 ${target}字に近づけよう）`}
+            </span>
+          </div>
+
+          <button onClick={finish} disabled={!allChecked}
+            style={{width:'100%',padding:'15px',borderRadius:18,background:allChecked?'linear-gradient(135deg,#10AC84,#0E9F76)':'#F3F4F6',color:allChecked?'white':'#C0C4CC',fontSize:16,fontWeight:'900',boxShadow:allChecked?'0 5px 18px rgba(16,172,132,0.35)':'none',transition:'all 0.3s'}}>
+            {allChecked?'🏅 かんせい！':'チェックがぜんぶ⭕になったら完成できるよ'}
+          </button>
+        </div>
+      )}
+
+      {/* ── ナビボタン ── */}
+      {step<4&&(
+        <div className="no-print" style={{position:'fixed',bottom:0,left:0,right:0,background:'rgba(255,255,255,0.92)',backdropFilter:'blur(8px)',borderTop:'1px solid #F3F4F6',padding:'10px 16px',display:'flex',gap:10,justifyContent:'center',zIndex:50}}>
+          <button onClick={goBack} disabled={step===0}
+            style={{padding:'11px 22px',borderRadius:14,background:'#F3F4F6',color:step===0?'#D1D5DB':'#6B7280',fontSize:13,fontWeight:'800'}}>← まえへ</button>
+          <button onClick={goNext} disabled={!canNext}
+            style={{padding:'11px 36px',borderRadius:14,background:canNext?info.color:'#F3F4F6',color:canNext?'white':'#C0C4CC',fontSize:14,fontWeight:'900',boxShadow:canNext?`0 4px 14px ${info.color}55`:'none',transition:'all 0.2s'}}>
+            つぎへ →
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
