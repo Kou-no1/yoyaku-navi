@@ -1,6 +1,6 @@
 /* 要約ナビ: scoped offline shell; never caches student text or API data. */
 'use strict';
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'manabitane-yoyaku-navi:' + SCOPE + ':';
 const CACHE = CACHE_PREFIX + VERSION;
