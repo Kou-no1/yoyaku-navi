@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="文章を5ステップで読み解き、自分の言葉で要約する無料の国語学習ツール。"><title>要約ナビ｜まなびたね</title>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<meta name="theme-color" content="#183b49"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js" crossorigin="anonymous"></script>
 <style>
 
 :root{color-scheme:light;--ink:#172b3a;--muted:#526576;--line:#d6dfe6;--surface:#fff;--bg:#f4f7f8;--accent:#17675f;--accent-soft:#e1f1ee;--nav:#183b49;--focus:#b45309}
@@ -181,7 +182,7 @@ const TEXTS=[
       role:'中',
       sentences:[
         {
-          chunks:["歩く人は、","赤や黄のときは","わたり始めず、","青になっても","安全をたしかめて","わたります。"],
+          chunks:["歩く人は、","赤や黄のとき、","歩行者用の青が点めつしたときは","わたり始めず、","青でも安全をたしかめて","わたります。"],
           isKey:true
         },
         {
@@ -212,7 +213,7 @@ const TEXTS=[
       ]
     }
   ],
-  modelAnswer:'しん号きの色は安全のために決められている。歩く人は赤や黄でわたり始めず、青で安全をたしかめてわたる。'
+  modelAnswer:'しん号きは安全のためにある。歩く人は赤・黄や歩行者用の青の点めつではわたり始めず、青で安全をたしかめる。'
 },
 {
   id:'onigiri',
@@ -1233,7 +1234,7 @@ const TEXTS=[
 /* DATA END */
 /* CORE START */
 
-const VERSION='2.0.0';
+const VERSION='2.1.0';
 const STORE_KEY='manabitane.yoyaku-navi.practice.v1';
 const ROLES=['はじめ','中','おわり'];
 const STEPS=['よむ','えらぶ','けずる','つなぐ','たしかめる'];
@@ -1315,18 +1316,22 @@ function downloadJson(raw){
 }
 function App(){
  const [initial]=useState(()=>readStore(TEXTS));
+ const [offlineState,setOfflineState]=useState('checking');
+ useEffect(()=>{let active=true;const show=()=>{if(active)setOfflineState(navigator.serviceWorker?.controller?'ready':'online')};if(!('serviceWorker' in navigator)){setOfflineState('unsupported');return}navigator.serviceWorker.addEventListener('controllerchange',show);navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(show).catch(()=>{if(active)setOfflineState('unsupported')});const timeout=setTimeout(show,10000);return()=>{active=false;clearTimeout(timeout);navigator.serviceWorker.removeEventListener('controllerchange',show)}},[]);
  const [records,setRecords]=useState(initial.records),[blocked,setBlocked]=useState(initial.blocked),[notice,setNotice]=useState(initial.notice);
  const [lesson,setLesson]=useState(null),[run,setRun]=useState(null);
  const [filter,setFilter]=useState(0),[query,setQuery]=useState(''),[customRaw,setCustomRaw]=useState(''),[customTarget,setCustomTarget]=useState(100),[customError,setCustomError]=useState('');
  const [name,setName]=useState(''),[printMode,setPrintMode]=useState('answer'),[message,setMessage]=useState('');
  const editorRef=useRef(null),importRef=useRef(null);
  const screen=lesson?(run.done?'done':'practice'):'home';
+ // Observe other tabs. Never silently overwrite a corrupted or externally replaced store.
+ useEffect(()=>{function changed(e){if(e.key!==STORE_KEY&&e.key!==null)return;setBlocked(true);setNotice('別のタブで保存記録が変更されました。この画面の自動保存を停止しました。必要なら記録を書き出してから、再読み込みしてください。')}window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed)},[]);
  useEffect(()=>{const heading=document.querySelector('[data-page-heading]');if(heading)heading.focus({preventScroll:true});window.scrollTo(0,0)},[screen,run?.step]);
  function persist(next,allowReplace=false){
    if(!allowReplace)setRecords(next);
    if(blocked&&!allowReplace)return false;
-   try{localStorage.setItem(STORE_KEY,encodeStore(next));if(allowReplace)setRecords(next);setBlocked(false);setNotice('');return true}
-   catch(e){setBlocked(true);setNotice('端末への保存ができません。必要なら先生・保護者向け設定でバックアップしてください。');return false}
+   try{if(!allowReplace){const raw=localStorage.getItem(STORE_KEY);if(raw!==null)decodeStore(raw,TEXTS)}localStorage.setItem(STORE_KEY,encodeStore(next));if(allowReplace)setRecords(next);setBlocked(false);setNotice('');return true}
+   catch(e){setBlocked(true);setNotice('端末への保存ができないか、元の記録を読み込めません。上書きせず保護しています。必要なら先生・保護者向け設定でバックアップしてください。');return false}
  }
  function apply(next,t=lesson){setRun(next);if(!t.custom)persist({...records,[t.id]:next});setMessage('')}
  function start(t,fresh=false){
@@ -1367,7 +1372,7 @@ function App(){
    <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}</span><strong>{t.title}</strong><small>{t.target}字くらい・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
    {!filtered.length&&<p className="hint">当てはまる教材がありません。検索条件を変えてね。</p>}</section>
    <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
-   <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">現在はオンライン起動を前提としています。標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
+   <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">{offlineState==='ready'?'この端末にオフライン用データを準備しました。次回から通信がなくても練習できます（ブラウザーのキャッシュが残っている場合）。':offlineState==='checking'?'オフライン用データの準備状況を確認中です。':offlineState==='unsupported'?'この環境ではオフライン準備を利用できません。通信できる状態で使ってください。':'オフライン準備中、または未完了です。通信を保ったまま、しばらくして再読み込みしてください。'} 標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
  const t=lesson,r=run,step=r.step,allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=bounds(t.target);
  const rangeOk=inRange(r.summary,t.target),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
  const countInfo=<div className="stack"><div className="row between"><span className="counter">{count}字</span><span className="muted">目安 {lo}〜{hi}字（目標 {t.target}字）</span></div><meter className="meter" min="0" max={Math.max(hi,count,1)} low={lo} high={hi} optimum={t.target} value={count} aria-label="要約の文字数"/><p className="muted" aria-live="polite">{rangeOk?'目安の範囲です。':count<lo?'もう少し大切なことを書こう。':'短くできるところを探そう。'} 空白・改行は数えず、句読点は数えます。</p></div>;
@@ -1382,7 +1387,7 @@ function App(){
  {step===3&&<><p className="hint">残した言葉を参考に、自分の言葉で文をつなごう。言葉をタップすると入力欄のカーソル位置に入るよ。</p><div className="editor-grid"><section className="panel"><h2>のこした言葉</h2>{t.paragraphs.map((p,pi)=><div key={pi} style={{marginTop:12}}><h3>段落 {pi+1}</h3><div className="chunk-grid">{remain.filter(c=>c.pi===pi).map(c=><button key={c.id} className="btn chunk" onClick={()=>insert(c.text)}>{c.text}</button>)}</div></div>)}</section><section className="panel stack"><label htmlFor="summary"><strong>要約を書こう</strong></label><div className="row">{CONNECTORS.map(w=><button className="btn quiet" key={w} onClick={()=>insert(w)}>{w}</button>)}</div><textarea id="summary" ref={editorRef} className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))} placeholder="自分の言葉でまとめよう。"/>{countInfo}</section></div></>}
  {step===4&&<><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p><button className="btn" onClick={()=>jump(3)}>書き直す</button>{countInfo}</section><section className="panel"><h2>最後のチェック</h2>{CHECK_LABELS.map((label,i)=><label className="check-row" key={i}><input type="checkbox" checked={r.checks[i]} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted" style={{marginTop:10}}>自分で読み返すためのチェックだよ。機械による文章の採点ではありません。</p></section><div className="footer-nav"><button className="btn" onClick={()=>jump(3)}>まえへ</button><button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>かんせい！</button></div></>}
  {step<4&&<div className="footer-nav"><button className="btn" disabled={!step} onClick={()=>jump(step-1)}>まえへ</button><button className="btn primary" disabled={!ready(t,r,step)} onClick={()=>apply(nextStep(t,r))}>つぎへ</button></div>}</>}
- <details className="panel" style={{marginTop:16}}><summary><strong>印刷・先生向け</strong></summary><div className="stack" style={{marginTop:12}}><label htmlFor="print-name">名前（印刷用・任意、保存しません）</label><input type="text" id="print-name" className="field" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/><div className="row"><button className="btn" onClick={()=>print('worksheet')}>空欄ワークシートを印刷</button><button className="btn" disabled={!count} onClick={()=>print('answer')}>書いた要約を印刷</button></div>{t.id==='shingou'&&<p className="muted">内容確認：<a href="https://www.npa.go.jp/bureau/traffic/20241101kyousoku.pdf#page=92" target="_blank" rel="noreferrer">警察庁「交通の方法に関する教則」</a>（2026-12-07 確認）</p>}</div></details>{footer}</main></>;
+ <details className="panel" style={{marginTop:16}}><summary><strong>印刷・先生向け</strong></summary><div className="stack" style={{marginTop:12}}><label htmlFor="print-name">名前（印刷用・任意、保存しません）</label><input type="text" id="print-name" className="field" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/><div className="row"><button className="btn" onClick={()=>print('worksheet')}>空欄ワークシートを印刷</button><button className="btn" disabled={!count} onClick={()=>print('answer')}>書いた要約を印刷</button></div>{t.id==='shingou'&&<p className="muted">内容確認：<a href="https://www.npa.go.jp/bureau/traffic/20241101kyousoku.pdf#page=13" target="_blank" rel="noreferrer">警察庁「交通の方法に関する教則」</a>（2026-12-07 確認）</p>}</div></details>{footer}</main></>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script></body></html>
