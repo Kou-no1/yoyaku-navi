@@ -1,0 +1,38 @@
+{
+  "appId": "yoyaku-navi",
+  "title": "要約ナビ",
+  "seriesId": "02",
+  "subjects": [
+    "国語"
+  ],
+  "grades": [
+    "小4",
+    "小5",
+    "小6"
+  ],
+  "audiences": [
+    "児童",
+    "保護者",
+    "先生"
+  ],
+  "url": null,
+  "guideUrl": null,
+  "icon": null,
+  "releaseStatus": "release-candidate",
+  "updatedAt": "2026-12-08",
+  "freeFeatures": [
+    "30練習",
+    "5ステップ要約",
+    "文章別・技能別の練習",
+    "自力要約・記述",
+    "端末内記録とJSONバックアップ",
+    "ワークシート印刷"
+  ],
+  "sourceStatus": "既存教材の独立レビュー・出典確認待ち",
+  "candidatePaths": {
+    "app": "index.html",
+    "guide": "guide.html",
+    "icon": "icon.svg"
+  },
+  "note": "ポータル登録用の候補データ。実公開URL・公開状態を検証してから登録。現在は他リポジトリに反映しない。"
+}
