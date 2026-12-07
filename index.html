@@ -1300,6 +1300,7 @@ function decodeStore(raw,texts){
  return result;
 }
 function encodeStore(records){return JSON.stringify({schemaVersion:1,appId:'yoyaku-navi',records})}
+function sameRecords(a,b,texts){const canonical=r=>{const normalized=decodeStore(encodeStore(r),texts);return JSON.stringify(Object.keys(normalized).sort().map(id=>[id,normalized[id]]))};return canonical(a)===canonical(b)}
 function readStore(texts){
  try{const raw=localStorage.getItem(STORE_KEY);if(raw===null)return {records:{},blocked:false,notice:''};
  try{return {records:decodeStore(raw,texts),blocked:false,notice:''}}catch(e){return {records:{},blocked:true,notice:'以前の保存データを読み込めませんでした。上書きせず保護しています。先生・保護者向け設定から書き出しできます。'}}}
@@ -1330,7 +1331,7 @@ function App(){
  function persist(next,allowReplace=false){
    if(!allowReplace)setRecords(next);
    if(blocked&&!allowReplace)return false;
-   try{if(!allowReplace){const raw=localStorage.getItem(STORE_KEY);const current=raw===null?{}:decodeStore(raw,TEXTS);if(encodeStore(current)!==encodeStore(records))throw Error('saved data changed')}localStorage.setItem(STORE_KEY,encodeStore(next));if(allowReplace)setRecords(next);setBlocked(false);setNotice('');return true}
+   try{if(!allowReplace){const raw=localStorage.getItem(STORE_KEY);const current=raw===null?{}:decodeStore(raw,TEXTS);if(!sameRecords(current,records,TEXTS))throw Error('saved data changed')}localStorage.setItem(STORE_KEY,encodeStore(next));if(allowReplace)setRecords(next);setBlocked(false);setNotice('');return true}
    catch(e){setBlocked(true);setNotice('端末への保存ができないか、元の記録を読み込めません。上書きせず保護しています。必要なら先生・保護者向け設定でバックアップしてください。');return false}
  }
  function apply(next,t=lesson){setRun(next);if(!t.custom)persist({...records,[t.id]:next});setMessage('')}
