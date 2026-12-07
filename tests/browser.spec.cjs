@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 test.setTimeout(90000);
 test('responsive home and difficulty filters',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('./');await expect(page.locator('.lesson')).toHaveCount(24);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('./');await expect(page.locator('.lesson')).toHaveCount(27);
  for(const width of [320,375,768,1024,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
  await page.getByRole('button',{name:'★ やさしい',exact:true}).click();await expect(page.locator('.lesson')).toHaveCount(8);
  await page.getByRole('searchbox').fill('ツバメ');await expect(page.locator('.lesson')).toHaveCount(1);expect(errors).toEqual([]);
@@ -25,7 +25,7 @@ test('custom goals and private input are not saved',async({page})=>{
  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain('校庭には大きな木');
 });
 test('offline reload after the worker controls this scope',async({page,context})=>{
- await page.goto('./');await expect(page.locator('.lesson')).toHaveCount(24);await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/yoyaku/sw.js'),{},{timeout:60000});await context.setOffline(true);await page.reload();await expect(page.locator('.lesson')).toHaveCount(24);await page.getByRole('button',{name:/ツバメのすのひみつ/}).click();await expect(page.getByRole('heading',{name:'よむ',exact:true})).toBeVisible();await context.setOffline(false);
+ await page.goto('./');await expect(page.locator('.lesson')).toHaveCount(27);await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/yoyaku/sw.js'),{},{timeout:60000});await context.setOffline(true);await page.reload();await expect(page.locator('.lesson')).toHaveCount(27);await page.getByRole('button',{name:/ツバメのすのひみつ/}).click();await expect(page.getByRole('heading',{name:'よむ',exact:true})).toBeVisible();await context.setOffline(false);
 });
 
 test('genre filters and story-specific roles and feedback',async({page})=>{
@@ -34,7 +34,7 @@ test('genre filters and story-specific roles and feedback',async({page})=>{
  await page.getByRole('button',{name:'こたえ合わせ'}).click();await expect(page.getByText('ぜんぶ正解！')).toBeVisible();await page.getByRole('button',{name:'つぎへ'}).click();
  for(const pi of [1,2,3])await page.getByRole('group',{name:'段落 '+pi+' の大事な出来事'}).getByRole('button').first().click();
  await page.getByRole('button',{name:'大事な出来事の例を確かめる'}).click();await expect(page.getByText('選ぶ理由：',{exact:true})).toHaveCount(3);
- await page.getByRole('button',{name:'つぎへ'}).click();await page.getByRole('button',{name:'つぎへ'}).click();await page.locator('#summary').fill('ぼうしをなくしたそうたは、ゆいといっしょにさがして見つけ、ゆいにお礼を言った。');await page.getByRole('button',{name:'つぎへ'}).click();await expect(page.getByText('主人公ときっかけが分かる')).toBeVisible();
+ await page.getByRole('button',{name:'つぎへ'}).click();await page.getByRole('button',{name:'つぎへ'}).click();await page.locator('#summary').fill('ぼうしをなくしたそうたは、ゆいといっしょにさがして見つけ、ゆいにお礼を言った。');await page.getByRole('button',{name:'つぎへ'}).click();await expect(page.getByText('主人公ときっかけが分かる',{exact:true})).toBeVisible();
 });
 test('length challenge independent sessions and longer printable writing space',async({page})=>{
  await page.goto('./');await page.getByRole('button',{name:'文字数チャレンジ',exact:true}).click();await expect(page.locator('.lesson')).toHaveCount(3);
@@ -42,4 +42,18 @@ test('length challenge independent sessions and longer printable writing space',
  await page.getByRole('button',{name:/本の紹介カード（200字）/}).click();await expect(page.getByRole('group',{name:'段落 1 の役割'}).getByRole('button',{name:'はじめ',exact:true})).toHaveAttribute('aria-pressed','false');
  await page.evaluate(()=>window.print=()=>{});await page.getByText('印刷・先生向け',{exact:true}).click();await page.getByRole('button',{name:'空欄ワークシートを印刷'}).click();await page.emulateMedia({media:'print'});await expect(page.locator('.paper-lines div')).toHaveCount(9);
  await page.emulateMedia({media:'screen'});await page.getByRole('button',{name:'教材一覧へ'}).click();await page.getByRole('button',{name:/本の紹介カード（50字）/}).click();await expect(page.getByRole('group',{name:'段落 1 の役割'}).getByRole('button',{name:/はじめ/})).toHaveAttribute('aria-pressed','true');
+});
+
+test('exam hides examples until submission, enforces length, and restores review',async({page})=>{
+ await page.goto('./');await page.getByRole('button',{name:'中学受験・発展',exact:true}).click();await expect(page.locator('.lesson')).toHaveCount(3);
+ await page.getByRole('button',{name:/観察記録の役割/}).click();await expect(page.getByRole('heading',{name:'自力で要約に挑戦'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/模範要約/})).toHaveCount(0);
+ const input=page.locator('#exam-summary'),submit=page.getByRole('button',{name:'解答を提出して見直す'});
+ await input.fill('字'.repeat(99));await expect(submit).toBeDisabled();await input.fill('字'.repeat(121));await expect(submit).toBeDisabled();
+ await input.fill('観察記録は、事実と自分の考えや予想を区別し、観察した条件や変化を具体的に残して、後から比較できるようにするものである。他の人の記録と確かめ合うことで、見落としに気づき、新たな疑問を生み、考えを深める手がかりになる。');
+ await submit.click();await expect(page.getByRole('heading',{name:/模範要約/})).toBeVisible();await expect(page.getByRole('button',{name:'見直し完了'})).toBeDisabled();
+ for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
+ await page.getByRole('button',{name:'見直し完了'}).click();await expect(page.getByRole('heading',{name:'発展問題 かんせい！'})).toBeVisible();
+ await page.reload();await page.getByRole('button',{name:/観察記録の役割/}).click();await expect(page.getByRole('heading',{name:'発展問題 かんせい！'})).toBeVisible();
+ await page.getByRole('button',{name:'解答を推敲する'}).click();await expect(page.getByRole('heading',{name:/模範要約/})).toHaveCount(0);await expect(input).not.toHaveValue('');
 });
