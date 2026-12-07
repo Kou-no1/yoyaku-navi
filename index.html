@@ -2302,10 +2302,437 @@ TEXTS.push(...[
     "challenge": true
   }
 ]);
+
+// v2.3.0: independent exam-style tasks (not actual school entrance exam questions).
+TEXTS.push(...[
+  {
+    "id": "exam-observation-notes",
+    "title": "観察記録の役割",
+    "genre": "explain",
+    "target": 120,
+    "min": 100,
+    "question": "筆者が考える観察記録の役割を、記録の方法と理由が伝わるように100〜120字でまとめなさい。",
+    "criteria": [
+      "事実と予想を区別して記録すること",
+      "条件や変化を具体的に記録し、後から比べられること",
+      "他者と確かめ合い、新たな疑問や考えにつなげること"
+    ],
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "観察記録の役割という中心話題。",
+        "sentences": [
+          {
+            "chunks": [
+              "観察記録は、",
+              "見たものをただ書き残すためだけのものではありません。",
+              "あとから考えを深めるための",
+              "手がかりになります。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "例えば、",
+              "学校で植物の成長を調べるとき、",
+              "毎日同じような絵を描くだけでは、",
+              "変化が分かりにくい場合があります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "事実と考えを区別する方法。",
+        "sentences": [
+          {
+            "chunks": [
+              "まず、",
+              "実際に見た事実と、",
+              "それを見て自分が考えたことや予想を",
+              "分けて書くことが重要です。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "葉の数が二枚増えたという記録と、",
+              "日当たりがよかったから増えたのではないかという考えは、",
+              "同じものではありません。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "条件・変化を具体的に残す理由。",
+        "sentences": [
+          {
+            "chunks": [
+              "次に、",
+              "いつ、どこで、どのような条件で観察したかを",
+              "具体的に記録すると、",
+              "前の記録と比べて変化を確かめられます。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "日付や場所、高さなどを残せば、",
+              "絵だけでは気づかなかった違いにも",
+              "目を向けられます。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "他者との比較が新たな問いにつながる。",
+        "sentences": [
+          {
+            "chunks": [
+              "さらに、",
+              "他の人と記録を比べると、",
+              "自分が見落としていた点に気づいたり、",
+              "新たな疑問が生まれたりします。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "同じ日に観察した友達と記録が違っていたら、",
+              "すぐにどちらかを間違いと決めるのではなく、",
+              "条件や見方の違いを確かめることができます。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "方法が次の問いにつながるという結論。",
+        "sentences": [
+          {
+            "chunks": [
+              "このように、",
+              "観察記録は、",
+              "事実をもとに自分や他の人の考えを確かめ、",
+              "次の問いへつなげるためのものなのです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "記録の見た目をきれいに整えることだけが",
+              "目的ではありません。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "観察記録は、事実と自分の考えや予想を区別し、観察した条件や変化を具体的に残して、後から比較できるようにするものである。他の人の記録と確かめ合うことで、見落としに気づき、新たな疑問を生み、考えを深める手がかりになる。",
+    "modelReason": "記録の目的だけでなく、事実と予想の区別、比較のための具体的記録、他者との比較という三つの要点を残した。植物の例は省いた。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  },
+  {
+    "id": "exam-town-guide",
+    "title": "雨の日の案内板",
+    "genre": "story",
+    "target": 150,
+    "min": 120,
+    "question": "主人公の最初の考え、考えが変わったきっかけ、その後の行動と気づきを120〜150字でまとめなさい。",
+    "criteria": [
+      "自分が分かればよいと考えていた最初の様子",
+      "初めて来た人が迷っていたことがきっかけ",
+      "案内板を作り直し、相手の立場で考える大切さに気づいた結末"
+    ],
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "主人公と最初の課題。",
+        "sentences": [
+          {
+            "chunks": [
+              "まちの交流会の係になった",
+              "あおいは、",
+              "会場への案内板を",
+              "一人で作ることにしました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "地図をよく知っているあおいは、",
+              "矢印を一つ描けばだれでも分かるはずだと",
+              "考えていました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "迷う人を見たことが転機。",
+        "sentences": [
+          {
+            "chunks": [
+              "交流会の当日、",
+              "雨の中で初めて会場に来た人が",
+              "交差点で迷っているのを",
+              "あおいは見かけました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "案内板には建物の名前が書かれていなかったため、",
+              "その人はどちらに向かえばよいか",
+              "分からなかったのです。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "あおいは、",
+              "自分が知っている道を",
+              "みんなも知っていると思いこんでいたことに",
+              "気づきました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "他者の視点に立った行動。",
+        "sentences": [
+          {
+            "chunks": [
+              "あおいは係の仲間に相談し、",
+              "初めて来る人にも分かるように",
+              "案内板を作り直しました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "目印になる建物の名前を加え、",
+              "文字を大きくし、",
+              "仲間に実際に道を歩いてもらって",
+              "確かめました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "結果と考えの変化が結末。",
+        "sentences": [
+          {
+            "chunks": [
+              "新しい案内板を見た人から",
+              "迷わず来られたと言われたあおいは、",
+              "相手の立場で確かめることが",
+              "人に何かを伝えるときに大切だと",
+              "感じました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "雨はまだ降っていましたが、",
+              "あおいの顔は",
+              "明るくなりました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "交流会の案内板を矢印だけで作ったあおいは、自分が分かればだれでも分かると思っていた。初めて来た人が雨の中で迷う姿を見て、自分の思いこみに気づき、仲間と目印や文字を工夫して案内板を作り直した。迷わず来られたという声を聞き、人に伝えるには相手の立場で確かめることが大切だと感じた。",
+    "modelReason": "最初の思いこみ、転機、具体的な行動、相手の立場で確かめるという気づきを時系列でまとめた。雨の描写などは中心から外した。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  },
+  {
+    "id": "exam-class-rules",
+    "title": "話し合いとルール",
+    "genre": "opinion",
+    "target": 180,
+    "min": 150,
+    "question": "筆者の主張を、ルールを作る目的、見直しが必要な理由、見直す際の方法を含め、150〜180字でまとめなさい。",
+    "criteria": [
+      "ルールの目的は安全・安心や公平な参加を支えること",
+      "状況や困りごとの変化に応じて見直す必要があること",
+      "理由を共有し、少数の声も聞き、試行と振り返りで確かめる方法"
+    ],
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "筆者の中心主張と目的。",
+        "sentences": [
+          {
+            "chunks": [
+              "学級のルールは、",
+              "ただ守らせるために作るものではなく、",
+              "だれもが安心して生活し、",
+              "公平に参加できるようにするためにあると",
+              "私は考えます。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "例えば、",
+              "使った道具を元に戻す決まりがあると、",
+              "次に使う人が困りにくくなります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "状況が変われば見直しが必要。",
+        "sentences": [
+          {
+            "chunks": [
+              "しかし、",
+              "一度作ったルールが、",
+              "いつまでも全員に合うとは限りません。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "活動の内容が変わったり、",
+              "今まで気づかなかった困りごとが分かったりすれば、",
+              "以前の方法がかえって参加しにくさを生むこともあります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "ルールの目的と現在の困り事を照合する。",
+        "sentences": [
+          {
+            "chunks": [
+              "見直すときに大切なのは、",
+              "まずそのルールを作った理由を共有し、",
+              "今どんな困りごとがあるのかを",
+              "確かめることです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "単に決まりが面倒だからという理由だけで、",
+              "必要な安全対策までなくしてしまってはいけません。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "少数の意見にも理由がある。",
+        "sentences": [
+          {
+            "chunks": [
+              "さらに、",
+              "人数の多い意見だけで決めるのではなく、",
+              "少数の意見にも耳を傾ける必要があります。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "みんなの前で言いにくいことは、",
+              "書いて伝える方法も考えられます。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "一人の困りごとをきっかけに、",
+              "全員にとってより使いやすい方法が",
+              "見つかるかもしれません。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "試行・振り返りで改善を確かめる。",
+        "sentences": [
+          {
+            "chunks": [
+              "新しい方法を決めたら、",
+              "一定の期間試し、",
+              "安全や参加のしやすさがどう変わったかを",
+              "振り返るとよいでしょう。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "うまくいかない点があれば、",
+              "もう一度理由を考え、",
+              "必要な部分を調整します。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "守ることと見直すことは目的が同じ。",
+        "sentences": [
+          {
+            "chunks": [
+              "ルールを守ることと、",
+              "ルールの目的を考えて見直すことは、",
+              "対立するものではありません。",
+              "どちらも安心できる学級を作るために",
+              "必要なのです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "決まりの数を増やすことだけで、",
+              "よい学級になるわけではないと思います。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "学級のルールは、全員が安心して生活し、公平に参加できるようにするためにある。状況が変わると、以前の決まりが参加しにくさを生むこともあるため、見直しが必要だ。その際は、ルールを作った理由と今の困りごとを確かめ、少数の意見にも耳を傾ける。新しい方法を試し、安全や参加のしやすさを振り返って調整することが大切だ。",
+    "modelReason": "目的、見直しの理由、見直し方を順にまとめた。具体例を省いても、安全を保つことと少数意見、試行・振り返りを残す。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  }
+]);
 /* DATA END */
 /* CORE START */
 
-const VERSION='2.2.0';
+const VERSION='2.3.0';
 const STORE_KEY='manabitane.yoyaku-navi.practice.v1';
 const ROLES=['はじめ','中','おわり'];
 const STEPS=['よむ','えらぶ','けずる','つなぐ','たしかめる'];
@@ -2316,7 +2743,7 @@ const GENRES={
 };
 const genreOf=t=>GENRES[t.genre]||GENRES.explain;
 const roleLabel=(t,role)=>genreOf(t).roles[ROLES.indexOf(role)]||'役割未選択';
-function filterLessons(texts,level,genre,query){const q=query.trim();return texts.filter(t=>(!level||t.level===level)&&(genre==='all'||(genre==='challenge'?t.challenge===true:(t.genre||'explain')===genre&&!t.challenge))&&(!q||t.title.includes(q)))}
+function filterLessons(texts,level,genre,query){const q=query.trim();return texts.filter(t=>(!level||t.level===level)&&(genre==='all'||(genre==='exam'?t.exam===true:genre==='challenge'?t.challenge===true:(t.genre||'explain')===genre&&!t.challenge&&!t.exam))&&(!q||t.title.includes(q)))}
 function relatedLessons(t,texts){return t.series?texts.filter(x=>x.series===t.series&&x.id!==t.id).sort((a,b)=>a.target-b.target):[]}
 const printLines=n=>Math.max(6,Math.ceil(n*1.15/26));
 const STEP_DESC=['段落の役割を考えよう','大切な文を見つけよう','なくても意味が通じる言葉をけずろう','自分の言葉で要約を書こう','読み返して仕上げよう'];
@@ -2327,6 +2754,10 @@ const MAX_CUSTOM=12000;
 const charCount=s=>Array.from(s.replace(/\s/gu,'')).length;
 const bounds=n=>[Math.ceil(n*0.7),Math.floor(n*1.15)];
 const inRange=(s,n)=>{const [lo,hi]=bounds(n);const c=charCount(s);return c>=lo&&c<=hi};
+const lessonBounds=t=>t.exam?[t.min,t.target]:bounds(t.target);
+function lessonInRange(t,s){const [lo,hi]=lessonBounds(t),n=charCount(s);return n>=lo&&n<=hi}
+function submitExam(t,r){if(!t.exam||!lessonInRange(t,r.summary))return r;return {...r,step:4,maxReached:4,checks:[false,false,false],done:false}}
+function reviseExam(t,r){return {...r,step:0,maxReached:0,checks:[false,false,false],done:false}}
 function splitKeep(s,pattern){return s.match(pattern)||[s]}
 function parseCustom(raw,target,genre='explain'){
  if(typeof raw!=='string'||raw.length>MAX_CUSTOM||![50,80,100,150,200].includes(target)||!Object.hasOwn(GENRES,genre))return null;
@@ -2338,13 +2769,14 @@ function required(t,pi){return t.custom?1:Math.max(1,t.paragraphs[pi].sentences.
 function emptyRun(t){return {roles:t.paragraphs.map(()=>null),choices:t.paragraphs.map(()=>[]),cut:[],summary:'',checks:[false,false,false],roleChecked:false,keyChecked:false,step:0,maxReached:0,done:false}}
 function chunksFor(t,r){return t.paragraphs.flatMap((p,pi)=>r.choices[pi].slice().sort((a,b)=>a-b).flatMap(si=>p.sentences[si].chunks.map((text,ci)=>({id:[pi,si,ci].join('-'),pi,text}))))}
 function ready(t,r,step){
+ if(t.exam)return step===0?lessonInRange(t,r.summary):step===4&&r.checks.every(Boolean)&&lessonInRange(t,r.summary);
  if(step===0)return r.roles.every(x=>ROLES.includes(x));
  if(step===1)return r.choices.every((xs,pi)=>xs.length===required(t,pi));
  if(step===2)return chunksFor(t,r).some(c=>!r.cut.includes(c.id)&&charCount(c.text)>0);
  if(step===3)return charCount(r.summary)>0;
  return r.checks.every(Boolean)&&inRange(r.summary,t.target);
 }
-function maxValidStep(t,r){for(let i=0;i<4;i++)if(!ready(t,r,i))return i;return 4}
+function maxValidStep(t,r){if(t.exam)return lessonInRange(t,r.summary)?4:0;for(let i=0;i<4;i++)if(!ready(t,r,i))return i;return 4}
 function checkedRun(t,r){
  const max=Math.min(r.maxReached,maxValidStep(t,r));
  return {...r,maxReached:max,step:Math.min(r.step,max),done:r.done&&max===4&&ready(t,r,4)};
@@ -2361,7 +2793,7 @@ function pickKey(t,r,pi,si){
 }
 function editSummary(t,r,summary){return checkedRun(t,{...r,summary:summary.slice(0,MAX_SUMMARY),checks:[false,false,false],done:false})}
 function toggleCut(t,r,id){return checkedRun(t,{...r,cut:r.cut.includes(id)?r.cut.filter(x=>x!==id):[...r.cut,id],checks:[false,false,false],done:false,maxReached:Math.min(r.maxReached,2),step:Math.min(r.step,2)})}
-function nextStep(t,r){if(r.step>=4||!ready(t,r,r.step))return r;const step=r.step+1;return {...r,step,maxReached:Math.max(step,r.maxReached),done:false}}
+function nextStep(t,r){if(t.exam)return submitExam(t,r);if(r.step>=4||!ready(t,r,r.step))return r;const step=r.step+1;return {...r,step,maxReached:Math.max(step,r.maxReached),done:false}}
 function isObject(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
 function validateRun(t,r){
  if(!isObject(r)||!Array.isArray(r.roles)||r.roles.length!==t.paragraphs.length||!r.roles.every(x=>x===null||ROLES.includes(x)))throw Error('段落データが不正です');
@@ -2370,6 +2802,7 @@ function validateRun(t,r){
  if(!Array.isArray(r.cut)||new Set(r.cut).size!==r.cut.length||!r.cut.every(x=>ids.has(x)))throw Error('言葉データが不正です');
  if(typeof r.summary!=='string'||r.summary.length>MAX_SUMMARY||!Array.isArray(r.checks)||r.checks.length!==3||!r.checks.every(x=>typeof x==='boolean'))throw Error('要約データが不正です');
  if(![r.step,r.maxReached].every(n=>Number.isInteger(n)&&n>=0&&n<=4)||r.step>r.maxReached||![r.roleChecked,r.keyChecked,r.done].every(x=>typeof x==='boolean'))throw Error('進行データが不正です');
+ if(t.exam&&(![0,4].includes(r.step)||![0,4].includes(r.maxReached)||r.roles.some(x=>x!==null)||r.choices.some(xs=>xs.length)||r.cut.length))throw Error('発展問題の進行データが不正です');
  return checkedRun(t,{roles:r.roles.slice(),choices:r.choices.map(xs=>xs.slice()),cut:r.cut.slice(),summary:r.summary,checks:r.checks.slice(),step:r.step,maxReached:r.maxReached,roleChecked:r.roleChecked,keyChecked:r.keyChecked,done:r.done});
 }
 function decodeStore(raw,texts){
@@ -2448,19 +2881,22 @@ function App(){
    <section className="hero"><div className="eyebrow">文章を読む力・まとめる力</div><h1 tabIndex="-1" data-page-heading>大事なことを、<br/>自分の言葉で。</h1><p>5つのステップで、文章の中心を見つけて要約しよう。</p><ol className="path">{STEPS.map((x,i)=><li key={x}>{i+1} {x}</li>)}</ol></section>
    {statusNotice}
    <section className="panel"><div className="row between"><h2>れんしゅうする文章</h2><span className="status">完成 {countDone} / {TEXTS.length}</span></div>
-   <div className="filter" role="group" aria-label="文章の種類でえらぶ">{[['all','すべての文章'],['explain','説明文'],['story','物語文'],['opinion','意見文'],['challenge','文字数チャレンジ']].map(([id,label])=><button key={id} className="btn toggle" aria-pressed={genreFilter===id} onClick={()=>setGenreFilter(id)}>{label}</button>)}</div><div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
+   <div className="filter" role="group" aria-label="文章の種類でえらぶ">{[['all','すべての文章'],['explain','説明文'],['story','物語文'],['opinion','意見文'],['challenge','文字数チャレンジ'],['exam','中学受験・発展']].map(([id,label])=><button key={id} className="btn toggle" aria-pressed={genreFilter===id} onClick={()=>setGenreFilter(id)}>{label}</button>)}</div><div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
    <label className="sr-only" htmlFor="lesson-search">教材名で検索</label><input className="field" type="search" id="lesson-search" placeholder="教材名でさがす" value={query} onChange={e=>setQuery(e.target.value)}/>
    <p className="muted" aria-live="polite" style={{marginTop:8}}>{filtered.length}件の文章</p>
-   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}・{t.challenge?'文字数チャレンジ':genreOf(t).name}</span><strong>{t.title}</strong><small>{t.target}字くらい・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
+   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}・{t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':genreOf(t).name}</span><strong>{t.title}</strong><small>{t.exam?t.min+'〜'+t.target+'字':t.target+'字くらい'}・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
    {!filtered.length&&<p className="hint">当てはまる教材がありません。検索条件を変えてね。</p>}</section>
    <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">文章の種類</span><div className="filter" role="group" aria-label="先生の文章の種類">{Object.entries(GENRES).map(([id,g])=><button key={id} className="btn toggle" aria-pressed={customGenre===id} onClick={()=>setCustomGenre(id)}>{g.name}</button>)}</div><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150,200].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
    <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">{offlineState==='ready'?'この端末にオフライン用データを準備しました。次回から通信がなくても練習できます（ブラウザーのキャッシュが残っている場合）。':offlineState==='checking'?'オフライン用データの準備状況を確認中です。':offlineState==='unsupported'?'この環境ではオフライン準備を利用できません。通信できる状態で使ってください。':'オフライン準備中、または未完了です。通信を保ったまま、しばらくして再読み込みしてください。'} 標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
- const t=lesson,r=run,step=r.step,g=genreOf(t),related=relatedLessons(t,TEXTS),allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=bounds(t.target);
- const rangeOk=inRange(r.summary,t.target),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
+ const t=lesson,r=run,step=r.step,g=genreOf(t),related=relatedLessons(t,TEXTS),allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=lessonBounds(t);
+ const rangeOk=lessonInRange(t,r.summary),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
  const countInfo=<div className="stack"><div className="row between"><span className="counter">{count}字</span><span className="muted">目安 {lo}〜{hi}字（目標 {t.target}字）</span></div><meter className="meter" min="0" max={Math.max(hi,count,1)} low={lo} high={hi} optimum={t.target} value={count} aria-label="要約の文字数"/><p className="muted" aria-live="polite">{rangeOk?'目安の範囲です。':count<lo?'もう少し大切なことを書こう。':'短くできるところを探そう。'} 空白・改行は数えず、句読点は数えます。</p></div>;
- const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. {g.key}に線を引き、いらない言葉を考えよう</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:printLines(t.target)},(_,i)=><div key={i}/>)}</div><p className="paper-foot">{g.check.map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">{g.check.map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
- return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div><div className="muted">{t.challenge?'文字数チャレンジ':g.name}{t.origin?'・書き下ろし':''}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
- {r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p>{t.modelReason&&<div className="hint" style={{marginTop:12}}><strong>まとめ方のポイント</strong><p>{t.modelReason}</p></div>}</details>}{related.length>0&&<section className="panel stack"><h2>同じ文章を、別の長さでまとめる</h2><p className="muted">長さによって残す内容がどう変わるか比べよう。それぞれの記録は別々に保存されるよ。</p><div className="row">{related.map(x=><button className="btn" key={x.id} onClick={()=>start(x)}>{x.target}字に挑戦{records[x.id]?.done?'（完成済み）':''}</button>)}</div></section>}</>:<>
+ const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. {t.exam?t.question:g.key+'に線を引き、いらない言葉を考えよう'}</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:printLines(t.target)},(_,i)=><div key={i}/>)}</div><p className="paper-foot">{(t.exam?['指定文字数を確認','本文の内容に沿う','読み返して確認']:g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">{(t.exam?t.criteria:g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
+ return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div><div className="muted">{t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':g.name}{t.origin?'・書き下ろし':''}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
+ {t.exam?<><section className="hero"><span className="eyebrow">中学受験・発展｜オリジナル問題</span><h1 tabIndex="-1" data-page-heading>{r.done?'発展問題 かんせい！':step===4?'要約を見直そう':'自力で要約に挑戦'}</h1><p>{r.done?'解答を振り返り、次の問題へ進もう。':step===4?'模範要約と採点観点を使い、自分の文章を確かめよう。':'ヒントなしで本文を読み、指定の条件で要約しよう。実際の入試問題ではありません。'}</p></section>
+ <section className="panel stack"><h2>問題</h2><p>{t.question}</p></section>
+ <details className="panel" open={step===0&&!r.done?true:undefined}><summary><strong>本文（{charCount(t.paragraphs.flatMap(p=>p.sentences.flatMap(s=>s.chunks)).join(''))}字）</strong></summary>{t.paragraphs.map((p,i)=><p className="paragraph" key={i}><span className="tag">【{i+1}】 </span>{p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}</details>
+ {step===0&&!r.done?<section className="panel stack"><label htmlFor="exam-summary"><strong>自分の言葉でまとめよう</strong></label><textarea id="exam-summary" className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))}/>{countInfo}<p className="muted">指定範囲に入ったら答え合わせへ進めるよ。時間制限は設けていません。</p><button className="btn primary" disabled={!rangeOk} onClick={()=>apply(submitExam(t,r))}>解答を提出して見直す</button></section>:<><section className="panel stack"><h2>自分の要約（{count}字）</h2><p className="result-text">{r.summary}</p>{countInfo}<button className="btn" onClick={()=>apply(reviseExam(t,r))}>解答を推敲する</button></section><section className="panel stack"><h2>模範要約（{charCount(t.modelAnswer)}字）</h2><p className="paragraph">{t.modelAnswer}</p><p className="hint">{t.modelReason}</p><h2>確認する3つの観点</h2>{t.criteria.map((label,i)=><label key={i} className="check-row"><input type="checkbox" checked={r.checks[i]} disabled={r.done} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted">自分で確認するための観点です。文章の内容を自動採点するものではありません。別の表現でも本文の内容と条件に合えばよいです。</p>{r.done?<div className="row"><button className="btn primary" onClick={home}>別の教材へ</button><button className="btn" onClick={copy}>コピー</button></div>:<button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>見直し完了</button>}{live}</section></>}</>:r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p>{t.modelReason&&<div className="hint" style={{marginTop:12}}><strong>まとめ方のポイント</strong><p>{t.modelReason}</p></div>}</details>}{related.length>0&&<section className="panel stack"><h2>同じ文章を、別の長さでまとめる</h2><p className="muted">長さによって残す内容がどう変わるか比べよう。それぞれの記録は別々に保存されるよ。</p><div className="row">{related.map(x=><button className="btn" key={x.id} onClick={()=>start(x)}>{x.target}字に挑戦{records[x.id]?.done?'（完成済み）':''}</button>)}</div></section>}</>:<>
  <nav className="step-nav" aria-label="要約の5ステップ">{STEPS.map((x,i)=><button key={x} className="step-btn" aria-current={step===i?'step':undefined} disabled={i>r.maxReached||i>maxValidStep(t,r)} onClick={()=>jump(i)}><b>{i+1}</b><span>{x}</span></button>)}</nav>
  <div className="step-head"><div className="wordmark">STEP {step+1} / 5</div><h1 tabIndex="-1" data-page-heading>{STEPS[step]}</h1><p>{STEP_DESC[step]}</p></div>
  {step===0&&<><p className="hint">段落ごとに「{g.roles.join('・')}」からえらぼう。{g.prompt}</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><h3>段落 {pi+1}</h3><p className="paragraph">{p.sentences.map(s=>s.chunks.join('')).join('')}</p><div className="choice-group" role="group" aria-label={'段落 '+(pi+1)+' の役割'}>{ROLES.map(role=><button key={role} className="btn toggle" aria-pressed={r.roles[pi]===role} onClick={()=>apply(pickRole(t,r,pi,role))}>{r.roles[pi]===role?'✓ ':''}{roleLabel(t,role)}</button>)}</div>{r.roleChecked&&!t.custom&&<p className={'hint '+(r.roles[pi]===p.role?'good':'warning')} style={{marginTop:10,marginBottom:0}}>{r.roles[pi]===p.role?'正解！':'もう一度考えよう。'}</p>}</section>)}{t.custom?<p className="muted">先生の文章に自動の正解はありません。自分で考えよう。</p>:<><button className="btn primary" disabled={!ready(t,r,0)} onClick={()=>apply({...r,roleChecked:true})}>こたえ合わせ</button>{r.roleChecked&&<p className={'hint '+(roleCorrect?'good':'warning')} role="status" style={{marginTop:10}}>{roleCorrect?'ぜんぶ正解！':g.hint+' もう一度えらび直そう。'}</p>}</>}</>}
