@@ -10,7 +10,7 @@
 @media(min-width:850px){.editor-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}.practice{max-width:880px;margin:auto}.lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.app-shell{padding:12px 10px 24px}.step-nav{gap:3px}.step-btn{font-size:.68rem}.row .btn{padding:9px 11px}.hero{padding:17px}.choice-group{gap:5px}.choice-group .btn{padding:8px 4px;flex-basis:74px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{@page{size:A4 portrait;margin:15mm}body{background:#fff;color:#000;font-size:11pt}.app-shell{display:none!important}.print-only{display:block!important;margin:0;color:#000}.print-only h1{font-size:17pt;border-bottom:2px solid #000;padding-bottom:5mm;margin-bottom:4mm}.print-only h2{font-size:12pt;margin:5mm 0 2mm;break-after:avoid}.print-only p{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.paper-lines{height:48mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,#888 8mm,#888 8.2mm);border:1px solid #555}.paper-answer{border:1px solid #555;padding:4mm;min-height:28mm}.paper-meta{margin-bottom:4mm}.paper-para{margin-bottom:2.5mm}.paper-foot{font-size:9pt;margin-top:5mm}}
+@media print{@page{size:A4 portrait;margin:15mm}body{background:#fff;color:#000;font-size:11pt}.app-shell{display:none!important}.print-only{display:block!important;margin:0;color:#000}.print-only h1{font-size:17pt;border-bottom:2px solid #000;padding-bottom:5mm;margin-bottom:4mm}.print-only h2{font-size:12pt;margin:5mm 0 2mm;break-after:avoid}.print-only p{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.paper-lines{border:1px solid #555;break-inside:avoid}.paper-lines div{height:8mm;border-bottom:1px solid #999}.paper-lines div:last-child{border-bottom:0}.paper-answer{border:1px solid #555;padding:4mm;min-height:28mm}.paper-meta{margin-bottom:4mm}.paper-para{margin-bottom:2.5mm}.paper-foot{font-size:9pt;margin-top:5mm}}
 </style></head><body><div id="root"><p style="padding:1rem">要約ナビを読み込んでいます。表示されない場合は通信状況をご確認ください。</p></div>
 <script>
 /* DATA START */
@@ -1292,7 +1292,7 @@ function validateRun(t,r){
 }
 function decodeStore(raw,texts){
  const obj=JSON.parse(raw);
- if(!isObject(obj)||obj.schemaVersion!==1||!isObject(obj.records))throw Error('対応していない保存形式です');
+ if(!isObject(obj)||obj.schemaVersion!==1||obj.appId!=='yoyaku-navi'||!isObject(obj.records))throw Error('対応していない保存形式です');
  const byId=new Map(texts.map(t=>[t.id,t]));
  const result={};
  for(const [id,r] of Object.entries(obj.records)){if(!byId.has(id))throw Error('知らない教材IDです');result[id]=validateRun(byId.get(id),r)}
@@ -1323,17 +1323,17 @@ function App(){
  const screen=lesson?(run.done?'done':'practice'):'home';
  useEffect(()=>{const heading=document.querySelector('[data-page-heading]');if(heading)heading.focus({preventScroll:true});window.scrollTo(0,0)},[screen,run?.step]);
  function persist(next,allowReplace=false){
-   setRecords(next);
-   if(blocked&&!allowReplace)return;
-   try{localStorage.setItem(STORE_KEY,encodeStore(next));setBlocked(false);setNotice('')}
-   catch(e){setBlocked(true);setNotice('端末への保存ができません。必要なら先生・保護者向け設定でバックアップしてください。')}
+   if(!allowReplace)setRecords(next);
+   if(blocked&&!allowReplace)return false;
+   try{localStorage.setItem(STORE_KEY,encodeStore(next));if(allowReplace)setRecords(next);setBlocked(false);setNotice('');return true}
+   catch(e){setBlocked(true);setNotice('端末への保存ができません。必要なら先生・保護者向け設定でバックアップしてください。');return false}
  }
  function apply(next,t=lesson){setRun(next);if(!t.custom)persist({...records,[t.id]:next});setMessage('')}
  function start(t,fresh=false){
    const r=t.custom||fresh?emptyRun(t):(records[t.id]||emptyRun(t));
    setLesson(t);setName('');apply(r,t);
  }
- function home(){if(lesson?.custom&&!confirm('先生の文章と要約は保存されません。教材一覧に戻りますか？'))return;setLesson(null);setRun(null);setName('');setMessage('')}
+ function home(){if(lesson?.custom){if(!confirm('先生の文章と要約は保存されません。教材一覧に戻りますか？'))return;setCustomRaw('')}setLesson(null);setRun(null);setName('');setMessage('')}
  function restart(){if(confirm('この教材の練習記録を最初からやり直しますか？'))start(lesson,true)}
  function jump(i){if(i<=run.maxReached&&i<=maxValidStep(lesson,run))apply({...run,step:i,done:false})}
  function startCustom(){const t=parseCustom(customRaw,customTarget);if(!t){setCustomError('文章を入力してください（60段落以内・12,000文字以内）。');return}setCustomError('');start(t)}
@@ -1348,7 +1348,7 @@ function App(){
    try{if(file.size>1024*1024)throw Error('ファイルが大きすぎます');
      const incoming=decodeStore(await file.text(),TEXTS);
      if(!confirm('現在の全教材の練習記録を、このバックアップで置き換えますか？'))return;
-     persist(incoming,true);setMessage('バックアップを読み込みました。')
+     if(persist(incoming,true))setMessage('バックアップを読み込みました。');else setMessage('端末への保存に失敗したため、現在の記録は変更していません。')
    }catch(err){setMessage('復元できません：'+err.message+'。現在の記録は変更していません。')}
  }
  const countDone=TEXTS.filter(t=>records[t.id]?.done).length;
@@ -1367,11 +1367,11 @@ function App(){
    <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}</span><strong>{t.title}</strong><small>{t.target}字くらい・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
    {!filtered.length&&<p className="hint">当てはまる教材がありません。検索条件を変えてね。</p>}</section>
    <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
-   <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。'))persist({},true)}}>端末の記録を消す</button></div>{live}<p className="muted">現在はオンライン起動を前提としています。標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
+   <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">現在はオンライン起動を前提としています。標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
  const t=lesson,r=run,step=r.step,allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=bounds(t.target);
  const rangeOk=inRange(r.summary,t.target),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
  const countInfo=<div className="stack"><div className="row between"><span className="counter">{count}字</span><span className="muted">目安 {lo}〜{hi}字（目標 {t.target}字）</span></div><meter className="meter" min="0" max={Math.max(hi,count,1)} low={lo} high={hi} optimum={t.target} value={count} aria-label="要約の文字数"/><p className="muted" aria-live="polite">{rangeOk?'目安の範囲です。':count<lo?'もう少し大切なことを書こう。':'短くできるところを探そう。'} 空白・改行は数えず、句読点は数えます。</p></div>;
- const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. 中心文に線を引き、いらない言葉を考えよう</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines"/><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
+ const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. 中心文に線を引き、いらない言葉を考えよう</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:6},(_,i)=><div key={i}/>)}</div><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
  return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
  {r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p></details>}</>:<>
  <nav className="step-nav" aria-label="要約の5ステップ">{STEPS.map((x,i)=><button key={x} className="step-btn" aria-current={step===i?'step':undefined} disabled={i>r.maxReached||i>maxValidStep(t,r)} onClick={()=>jump(i)}><b>{i+1}</b><span>{x}</span></button>)}</nav>
