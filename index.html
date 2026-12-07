@@ -2729,10 +2729,280 @@ TEXTS.push(...[
     "origin": "まなびたね オリジナル（架空の場面・論説）"
   }
 ]);
+
+// v2.5.0: targeted written-response questions, separate IDs.
+TEXTS.push(...[
+  {
+    "id": "written-why-notice",
+    "title": "なぜ掲示を変えたのか",
+    "genre": "explain",
+    "taskKind": "reason",
+    "min": 45,
+    "target": 60,
+    "question": "係が掲示を作り直したのはなぜですか。以前の掲示の問題と、新しく目指したことを45〜60字で説明しなさい。",
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "以前の掲示の問題。",
+        "sentences": [
+          {
+            "chunks": [
+              "ある学級では、当番の仕事を掲示していた。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "しかし、欠席した人の代わりに誰が仕事をするのかは書かれていなかった。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "困っている人の具体的な状況。",
+        "sentences": [
+          {
+            "chunks": [
+              "当番が休んだ日には、係の人を探すために準備が遅れることがあった。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "係は何度も同じ質問を受け、掲示を見直すことにした。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "掲示を変えた目的。",
+        "sentences": [
+          {
+            "chunks": [
+              "係は、代わりの人と仕事の順序が分かる掲示を作った。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "掲示を見るだけで、誰でも迷わず準備できるようにするためである。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      "代わりの人が分からなかった問題",
+      "準備が遅れたという影響",
+      "誰でも迷わず準備できるという目的"
+    ],
+    "evidence": [
+      1,
+      2,
+      3
+    ],
+    "modelAnswer": "当番が休むと代わりの人が分からず準備が遅れたので、掲示を見れば誰でも迷わず準備できるようにするため。",
+    "modelReason": "以前の問題から、困った結果、掲示を変えた目的へつなぐ。作った掲示の色など、本文にないことは補わない。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  },
+  {
+    "id": "written-feeling-seed",
+    "title": "渡せなかったしおり",
+    "genre": "story",
+    "taskKind": "feeling",
+    "min": 60,
+    "target": 80,
+    "question": "りくの気持ちがどう変わったのか、そのきっかけを含め60〜80字で説明しなさい。",
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "最初の不安。",
+        "sentences": [
+          {
+            "chunks": [
+              "りくは、友達に手作りのしおりを渡そうと思っていた。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "けれども、形が少し曲がっているのが気になり、喜んでもらえないかもしれないと、机の中にしまった。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "友達の言葉が変化のきっかけ。",
+        "sentences": [
+          {
+            "chunks": [
+              "休み時間、友達がりくの作ったしおりを見て、色の組み合わせがすてきだと言った。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "そして、作り方を教えてほしいと笑顔で頼んだ。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "不安から喜び・安心へ。",
+        "sentences": [
+          {
+            "chunks": [
+              "りくは、曲がったところばかり気にしていた自分に気づいた。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "しおりを取り出し、うれしそうに友達に差し出した。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      "喜ばれないかもしれないという不安",
+      "色をほめられ作り方を聞かれたきっかけ",
+      "安心・喜びとしおりを渡す行動"
+    ],
+    "evidence": [
+      1,
+      2,
+      3
+    ],
+    "modelAnswer": "しおりの形が曲がっていて喜ばれないかもしれないと不安だったが、友達に色をほめられ、作り方を聞かれたことで安心し、うれしくなって渡した。",
+    "modelReason": "最初の気持ちと最後の気持ちを対比し、間に友達の言葉を入れる。行動だけでなく、その気持ちの変化も説明する。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  },
+  {
+    "id": "written-conditions-meeting",
+    "title": "相談の進め方",
+    "genre": "opinion",
+    "taskKind": "condition",
+    "min": 80,
+    "target": 100,
+    "question": "筆者が考える相談の進め方を、「理由」「試す」の二語を使って80〜100字で説明しなさい。",
+    "terms": [
+      "理由",
+      "試す"
+    ],
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "筆者の考えの中心。",
+        "sentences": [
+          {
+            "chunks": [
+              "相談では、意見の数を数えるだけではなく、それぞれの人がなぜそう考えるのかを知ることが大切だと私は考える。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "同じ意見に見えても、理由が違うことがあるからだ。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "異なる理由に注目する。",
+        "sentences": [
+          {
+            "chunks": [
+              "例えば、休み時間の遊びを決めるとき、運動したい人と静かに過ごしたい人がいる。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "互いの理由を聞けば、活動する場所や時間を分けるといった方法も考えられる。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "決定後に試すこと。",
+        "sentences": [
+          {
+            "chunks": [
+              "決めた方法を実際に試すことも必要である。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "困った人はいないかを確かめ、必要なら方法を見直すことで、より多くの人が参加しやすくなる。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "聞く・工夫・試行のつながり。",
+        "sentences": [
+          {
+            "chunks": [
+              "このように、相談は多数の意見を選んで終わるものではない。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "互いの理由を知り、工夫した方法を試す過程が大切なのだ。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      "それぞれの意見の理由を知る",
+      "理由をもとに参加しやすい方法を工夫する",
+      "実際に試し、困りごとを確かめ見直す"
+    ],
+    "evidence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modelAnswer": "相談では、意見の数だけで決めず、互いにそう考える理由を聞き、より多くの人が参加しやすい方法を工夫する。その方法を実際に試すことで、困っている人がいないかを確かめ、必要なら見直す。",
+    "modelReason": "指定語を入れるだけでなく、理由を聞くこと、方法を工夫すること、試して見直すことのつながりを伝える。",
+    "level": 3,
+    "levelLabel": "★★★ 発展",
+    "exam": true,
+    "origin": "まなびたね オリジナル（架空の場面・論説）"
+  }
+]);
 /* DATA END */
 /* CORE START */
 
-const VERSION='2.4.0';
+const VERSION='2.5.0';
 const STORE_KEY='manabitane.yoyaku-navi.practice.v1';
 const ROLES=['はじめ','中','おわり'];
 const STEPS=['よむ','えらぶ','けずる','つなぐ','たしかめる'];
@@ -2743,12 +3013,16 @@ const GENRES={
 };
 const genreOf=t=>GENRES[t.genre]||GENRES.explain;
 const roleLabel=(t,role)=>genreOf(t).roles[ROLES.indexOf(role)]||'役割未選択';
-function filterLessons(texts,level,genre,query){const q=query.trim();return texts.filter(t=>(!level||t.level===level)&&(genre==='all'||(genre==='exam'?t.exam===true:genre==='challenge'?t.challenge===true:(t.genre||'explain')===genre&&!t.challenge&&!t.exam))&&(!q||t.title.includes(q)))}
+function filterLessons(texts,level,genre,query){const q=query.trim();return texts.filter(t=>(!level||t.level===level)&&(genre==='all'||(genre==='written'?Boolean(t.taskKind):genre==='exam'?t.exam===true&&!t.taskKind:genre==='challenge'?t.challenge===true:(t.genre||'explain')===genre&&!t.challenge&&!t.exam))&&(!q||t.title.includes(q)))}
+const TASK_LABELS={reason:'理由説明',feeling:'心情変化',condition:'条件付き記述'};
+const taskLabel=t=>TASK_LABELS[t.taskKind]||'要約';
+const missingTerms=(t,s)=>(t.terms||[]).filter(term=>!s.includes(term));
+const examReady=(t,s)=>lessonInRange(t,s)&&missingTerms(t,s).length===0;
 const SKILL_PATHS=[
  {id:'find',title:'大事な文を見つける',desc:'話題と中心の説明を分けよう。',ids:['tsubame','dango','tenji']},
  {id:'trim',title:'必要な内容だけ残す',desc:'具体例やくり返しを省き、短くしよう。',ids:['katatsumuri','onigiri','length-library-50']},
  {id:'connect',title:'自分の言葉でつなぐ',desc:'出来事や意見・理由を自然につなごう。',ids:['story-paper-bridge','opinion-morning-reading','length-library-100']},
- {id:'independent',title:'指定文字数で書く',desc:'自力で読み、条件に合わせてまとめよう。',ids:['length-library-200','exam-observation-notes','exam-town-guide','exam-class-rules']}
+ {id:'independent',title:'指定文字数で書く',desc:'自力で読み、条件に合わせてまとめよう。',ids:['length-library-200','exam-observation-notes','exam-town-guide','exam-class-rules','written-why-notice','written-feeling-seed','written-conditions-meeting']}
 ];
 function skillLessons(texts,id){const path=SKILL_PATHS.find(x=>x.id===id);if(!path)return [];const byId=new Map(texts.map(t=>[t.id,t]));return path.ids.map(id=>byId.get(id)).filter(Boolean)}
 function skillProgress(texts,id,records){const lessons=skillLessons(texts,id);return {total:lessons.length,done:lessons.filter(t=>records[t.id]?.done).length,next:lessons.find(t=>!records[t.id]?.done)||null}}
@@ -2764,7 +3038,7 @@ const bounds=n=>[Math.ceil(n*0.7),Math.floor(n*1.15)];
 const inRange=(s,n)=>{const [lo,hi]=bounds(n);const c=charCount(s);return c>=lo&&c<=hi};
 const lessonBounds=t=>t.exam?[t.min,t.target]:bounds(t.target);
 function lessonInRange(t,s){const [lo,hi]=lessonBounds(t),n=charCount(s);return n>=lo&&n<=hi}
-function submitExam(t,r){if(!t.exam||!lessonInRange(t,r.summary))return r;return {...r,step:4,maxReached:4,checks:[false,false,false],done:false}}
+function submitExam(t,r){if(!t.exam||!examReady(t,r.summary))return r;return {...r,step:4,maxReached:4,checks:[false,false,false],done:false}}
 function reviseExam(t,r){return {...r,step:0,maxReached:0,checks:[false,false,false],done:false}}
 function splitKeep(s,pattern){return s.match(pattern)||[s]}
 function parseCustom(raw,target,genre='explain'){
@@ -2777,14 +3051,14 @@ function required(t,pi){return t.custom?1:Math.max(1,t.paragraphs[pi].sentences.
 function emptyRun(t){return {roles:t.paragraphs.map(()=>null),choices:t.paragraphs.map(()=>[]),cut:[],summary:'',checks:[false,false,false],roleChecked:false,keyChecked:false,step:0,maxReached:0,done:false}}
 function chunksFor(t,r){return t.paragraphs.flatMap((p,pi)=>r.choices[pi].slice().sort((a,b)=>a-b).flatMap(si=>p.sentences[si].chunks.map((text,ci)=>({id:[pi,si,ci].join('-'),pi,text}))))}
 function ready(t,r,step){
- if(t.exam)return step===0?lessonInRange(t,r.summary):step===4&&r.checks.every(Boolean)&&lessonInRange(t,r.summary);
+ if(t.exam)return step===0?examReady(t,r.summary):step===4&&r.checks.every(Boolean)&&examReady(t,r.summary);
  if(step===0)return r.roles.every(x=>ROLES.includes(x));
  if(step===1)return r.choices.every((xs,pi)=>xs.length===required(t,pi));
  if(step===2)return chunksFor(t,r).some(c=>!r.cut.includes(c.id)&&charCount(c.text)>0);
  if(step===3)return charCount(r.summary)>0;
  return r.checks.every(Boolean)&&inRange(r.summary,t.target);
 }
-function maxValidStep(t,r){if(t.exam)return lessonInRange(t,r.summary)?4:0;for(let i=0;i<4;i++)if(!ready(t,r,i))return i;return 4}
+function maxValidStep(t,r){if(t.exam)return examReady(t,r.summary)?4:0;for(let i=0;i<4;i++)if(!ready(t,r,i))return i;return 4}
 function checkedRun(t,r){
  const max=Math.min(r.maxReached,maxValidStep(t,r));
  return {...r,maxReached:max,step:Math.min(r.step,max),done:r.done&&max===4&&ready(t,r,4)};
@@ -2892,22 +3166,22 @@ function App(){
    <section className="panel"><h2>どんな力をのばしたい？</h2><p className="muted">練習したいことを選ぶと、おすすめの文章をしぼりこめるよ。完成数はこの端末の記録です。</p><div className="skill-grid" role="group" aria-label="練習したい力">{SKILL_PATHS.map((path,i)=>{const pr=skillProgress(TEXTS,path.id,records);return <button type="button" key={path.id} className="btn skill-card toggle" aria-pressed={skillFilter===path.id} onClick={()=>chooseSkill(skillFilter===path.id?'':path.id)}><span className="tag">STEP {i+1}・{pr.done}/{pr.total} 完成</span><strong>{path.title}</strong><small>{path.desc}</small><progress value={pr.done} max={pr.total} aria-label={path.title+'の完成数'}/></button>})}</div></section>
    <section id="lesson-list" className="panel"><div className="row between"><h2>れんしゅうする文章</h2><span className="status">完成 {countDone} / {TEXTS.length}</span></div>
    {activeSkill&&<div className="hint row between"><div><strong>{activeSkill.title}</strong><p className="muted">{activeSkill.desc}</p></div><button className="btn quiet" onClick={()=>chooseSkill('')}>技能のしぼりこみを解除</button></div>}
-   <div className="filter" role="group" aria-label="文章の種類でえらぶ">{[['all','すべての文章'],['explain','説明文'],['story','物語文'],['opinion','意見文'],['challenge','文字数チャレンジ'],['exam','中学受験・発展']].map(([id,label])=><button key={id} className="btn toggle" aria-pressed={genreFilter===id} onClick={()=>setGenreFilter(id)}>{label}</button>)}</div><div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
+   <div className="filter" role="group" aria-label="文章の種類でえらぶ">{[['all','すべての文章'],['explain','説明文'],['story','物語文'],['opinion','意見文'],['challenge','文字数チャレンジ'],['exam','中学受験・発展'],['written','記述問題']].map(([id,label])=><button key={id} className="btn toggle" aria-pressed={genreFilter===id} onClick={()=>setGenreFilter(id)}>{label}</button>)}</div><div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
    <label className="sr-only" htmlFor="lesson-search">教材名で検索</label><input className="field" type="search" id="lesson-search" placeholder="教材名でさがす" value={query} onChange={e=>setQuery(e.target.value)}/>
    <p className="muted" aria-live="polite" style={{marginTop:8}}>{filtered.length}件の文章</p>
-   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}・{t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':genreOf(t).name}</span><strong>{t.title}</strong><small>{t.exam?t.min+'〜'+t.target+'字':t.target+'字くらい'}・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
+   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}・{t.taskKind?taskLabel(t):t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':genreOf(t).name}</span><strong>{t.title}</strong><small>{t.exam?t.min+'〜'+t.target+'字':t.target+'字くらい'}・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
    {!filtered.length&&<p className="hint">当てはまる教材がありません。検索条件を変えてね。</p>}</section>
    <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">文章の種類</span><div className="filter" role="group" aria-label="先生の文章の種類">{Object.entries(GENRES).map(([id,g])=><button key={id} className="btn toggle" aria-pressed={customGenre===id} onClick={()=>setCustomGenre(id)}>{g.name}</button>)}</div><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150,200].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
    <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">{offlineState==='ready'?'この端末にオフライン用データを準備しました。次回から通信がなくても練習できます（ブラウザーのキャッシュが残っている場合）。':offlineState==='checking'?'オフライン用データの準備状況を確認中です。':offlineState==='unsupported'?'この環境ではオフライン準備を利用できません。通信できる状態で使ってください。':'オフライン準備中、または未完了です。通信を保ったまま、しばらくして再読み込みしてください。'} 標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
  const t=lesson,r=run,step=r.step,g=genreOf(t),related=relatedLessons(t,TEXTS),allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=lessonBounds(t);
  const rangeOk=lessonInRange(t,r.summary),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
  const countInfo=<div className="stack"><div className="row between"><span className="counter">{count}字</span><span className="muted">目安 {lo}〜{hi}字（目標 {t.target}字）</span></div><meter className="meter" min="0" max={Math.max(hi,count,1)} low={lo} high={hi} optimum={t.target} value={count} aria-label="要約の文字数"/><p className="muted" aria-live="polite">{rangeOk?'目安の範囲です。':count<lo?'もう少し大切なことを書こう。':'短くできるところを探そう。'} 空白・改行は数えず、句読点は数えます。</p></div>;
- const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. {t.exam?t.question:g.key+'に線を引き、いらない言葉を考えよう'}</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:printLines(t.target)},(_,i)=><div key={i}/>)}</div><p className="paper-foot">{(t.exam?['指定文字数を確認','本文の内容に沿う','読み返して確認']:g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">{(t.exam?(step===4||r.done?t.criteria:['指定文字数を確認','本文の内容に沿う','読み返して確認']):g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
- return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div><div className="muted">{t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':g.name}{t.origin?'・書き下ろし':''}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
- {t.exam?<><section className="hero"><span className="eyebrow">中学受験・発展｜オリジナル問題</span><h1 tabIndex="-1" data-page-heading>{r.done?'発展問題 かんせい！':step===4?'要約を見直そう':'自力で要約に挑戦'}</h1><p>{r.done?'解答を振り返り、次の問題へ進もう。':step===4?'模範要約と採点観点を使い、自分の文章を確かめよう。':'ヒントなしで本文を読み、指定の条件で要約しよう。実際の入試問題ではありません。'}</p></section>
+ const paper=<section className="print-only" aria-hidden="true"><h1>{t.taskKind?'記述ワークシート':'要約ワークシート'}｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. {t.exam?t.question:g.key+'に線を引き、いらない言葉を考えよう'}</h2><h2>3. {t.taskKind?'解答':'要約'}を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:printLines(t.target)},(_,i)=><div key={i}/>)}</div><p className="paper-foot">{(t.exam?['指定文字数を確認','本文の内容に沿う','読み返して確認']:g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>:<><h2>{t.taskKind?'わたしの解答':'わたしの要約'}</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">{(t.exam?(step===4||r.done?t.criteria:['指定文字数を確認','本文の内容に沿う','読み返して確認']):g.check).map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
+ return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div><div className="muted">{t.taskKind?taskLabel(t):t.exam?'中学受験・発展':t.challenge?'文字数チャレンジ':g.name}{t.origin?'・書き下ろし':''}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
+ {t.exam?<><section className="hero"><span className="eyebrow">中学受験・発展｜{taskLabel(t)}｜オリジナル問題</span><h1 tabIndex="-1" data-page-heading>{r.done?'発展問題 かんせい！':step===4?(t.taskKind?'記述を見直そう':'要約を見直そう'):(t.taskKind?'自力で記述に挑戦':'自力で要約に挑戦')}</h1><p>{r.done?'解答を振り返り、次の問題へ進もう。':step===4?'模範要約と採点観点を使い、自分の文章を確かめよう。':'ヒントなしで本文を読み、指定の条件で'+(t.taskKind?'解答':'要約')+'しよう。実際の入試問題ではありません。'}</p></section>
  <section className="panel stack"><h2>問題</h2><p>{t.question}</p></section>
  <details className="panel" open={step===0&&!r.done?true:undefined}><summary><strong>本文（{charCount(t.paragraphs.flatMap(p=>p.sentences.flatMap(s=>s.chunks)).join(''))}字）</strong></summary>{t.paragraphs.map((p,i)=><p className="paragraph" key={i}><span className="tag">【{i+1}】 </span>{p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}</details>
- {step===0&&!r.done?<section className="panel stack"><label htmlFor="exam-summary"><strong>自分の言葉でまとめよう</strong></label><textarea id="exam-summary" className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))}/>{countInfo}<p className="muted">指定範囲に入ったら答え合わせへ進めるよ。時間制限は設けていません。</p><button className="btn primary" disabled={!rangeOk} onClick={()=>apply(submitExam(t,r))}>解答を提出して見直す</button></section>:<><section className="panel stack"><h2>自分の要約（{count}字）</h2><p className="result-text">{r.summary}</p>{countInfo}<button className="btn" onClick={()=>apply(reviseExam(t,r))}>解答を推敲する</button></section><section className="panel stack"><h2>模範要約（{charCount(t.modelAnswer)}字）</h2><p className="paragraph">{t.modelAnswer}</p><p className="hint">{t.modelReason}</p><h2>確認する3つの観点</h2>{t.criteria.map((label,i)=><label key={i} className="check-row"><input type="checkbox" checked={r.checks[i]} disabled={r.done} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted">自分で確認するための観点です。文章の内容を自動採点するものではありません。別の表現でも本文の内容と条件に合えばよいです。</p>{r.done?<div className="row"><button className="btn primary" onClick={home}>別の教材へ</button><button className="btn" onClick={copy}>コピー</button></div>:<button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>見直し完了</button>}{live}</section></>}</>:r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p>{t.modelReason&&<div className="hint" style={{marginTop:12}}><strong>まとめ方のポイント</strong><p>{t.modelReason}</p></div>}</details>}{related.length>0&&<section className="panel stack"><h2>同じ文章を、別の長さでまとめる</h2><p className="muted">長さによって残す内容がどう変わるか比べよう。それぞれの記録は別々に保存されるよ。</p><div className="row">{related.map(x=><button className="btn" key={x.id} onClick={()=>start(x)}>{x.target}字に挑戦{records[x.id]?.done?'（完成済み）':''}</button>)}</div></section>}</>:<>
+ {step===0&&!r.done?<section className="panel stack"><label htmlFor="exam-summary"><strong>{t.taskKind?'自分の言葉で答えよう':'自分の言葉でまとめよう'}</strong></label><textarea id="exam-summary" className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))}/>{countInfo}{t.terms&&<div className="hint" role="status"><strong>指定語の確認</strong>{t.terms.map(term=><p key={term}>{term}：{r.summary.includes(term)?'使用あり':'未使用'}</p>)}<small>語の使用だけを確認します。意味や使い方は見直しで確かめます。</small></div>}<p className="muted">指定条件を満たしたら答え合わせへ進めるよ。時間制限は設けていません。</p><button className="btn primary" disabled={!examReady(t,r.summary)} onClick={()=>apply(submitExam(t,r))}>解答を提出して見直す</button></section>:<><section className="panel stack"><h2>自分の{t.taskKind?'解答':'要約'}（{count}字）</h2><p className="result-text">{r.summary}</p>{countInfo}<button className="btn" onClick={()=>apply(reviseExam(t,r))}>解答を推敲する</button></section><section className="panel stack"><h2>模範{t.taskKind?'解答':'要約'}（{charCount(t.modelAnswer)}字）</h2><p className="paragraph">{t.modelAnswer}</p><p className="hint">{t.modelReason}</p>{t.evidence&&<section className="panel"><h2>本文の根拠を確認</h2>{t.evidence.map(n=><div key={n} style={{marginTop:12}}><h3>第{n}段落</h3><p className="paragraph">{t.paragraphs[n-1].sentences.map(x=>x.chunks.join('')).join('')}</p><p className="muted">注目する点：{t.paragraphs[n-1].reason}</p></div>)}</section>}<h2>確認する3つの観点</h2>{t.criteria.map((label,i)=><label key={i} className="check-row"><input type="checkbox" checked={r.checks[i]} disabled={r.done} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted">自分で確認するための観点です。文章の内容を自動採点するものではありません。別の表現でも本文の内容と条件に合えばよいです。</p>{r.done?<div className="row"><button className="btn primary" onClick={home}>別の教材へ</button><button className="btn" onClick={copy}>コピー</button></div>:<button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>見直し完了</button>}{live}</section></>}</>:r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p>{t.modelReason&&<div className="hint" style={{marginTop:12}}><strong>まとめ方のポイント</strong><p>{t.modelReason}</p></div>}</details>}{related.length>0&&<section className="panel stack"><h2>同じ文章を、別の長さでまとめる</h2><p className="muted">長さによって残す内容がどう変わるか比べよう。それぞれの記録は別々に保存されるよ。</p><div className="row">{related.map(x=><button className="btn" key={x.id} onClick={()=>start(x)}>{x.target}字に挑戦{records[x.id]?.done?'（完成済み）':''}</button>)}</div></section>}</>:<>
  <nav className="step-nav" aria-label="要約の5ステップ">{STEPS.map((x,i)=><button key={x} className="step-btn" aria-current={step===i?'step':undefined} disabled={i>r.maxReached||i>maxValidStep(t,r)} onClick={()=>jump(i)}><b>{i+1}</b><span>{x}</span></button>)}</nav>
  <div className="step-head"><div className="wordmark">STEP {step+1} / 5</div><h1 tabIndex="-1" data-page-heading>{STEPS[step]}</h1><p>{STEP_DESC[step]}</p></div>
  {step===0&&<><p className="hint">段落ごとに「{g.roles.join('・')}」からえらぼう。{g.prompt}</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><h3>段落 {pi+1}</h3><p className="paragraph">{p.sentences.map(s=>s.chunks.join('')).join('')}</p><div className="choice-group" role="group" aria-label={'段落 '+(pi+1)+' の役割'}>{ROLES.map(role=><button key={role} className="btn toggle" aria-pressed={r.roles[pi]===role} onClick={()=>apply(pickRole(t,r,pi,role))}>{r.roles[pi]===role?'✓ ':''}{roleLabel(t,role)}</button>)}</div>{r.roleChecked&&!t.custom&&<p className={'hint '+(r.roles[pi]===p.role?'good':'warning')} style={{marginTop:10,marginBottom:0}}>{r.roles[pi]===p.role?'正解！':'もう一度考えよう。'}</p>}</section>)}{t.custom?<p className="muted">先生の文章に自動の正解はありません。自分で考えよう。</p>:<><button className="btn primary" disabled={!ready(t,r,0)} onClick={()=>apply({...r,roleChecked:true})}>こたえ合わせ</button>{r.roleChecked&&<p className={'hint '+(roleCorrect?'good':'warning')} role="status" style={{marginTop:10}}>{roleCorrect?'ぜんぶ正解！':g.hint+' もう一度えらび直そう。'}</p>}</>}</>}
