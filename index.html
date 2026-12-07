@@ -1231,13 +1231,1094 @@ const TEXTS=[
 }
 ];
 
+
+// v2.2.0: original fictional texts; legacy lesson IDs and chunk indices remain unchanged.
+TEXTS.push(...[
+  {
+    "id": "story-lost-cap",
+    "title": "ぼうしをさがして",
+    "genre": "story",
+    "level": 1,
+    "levelLabel": "★ やさしい",
+    "target": 50,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "主人公と、困ったことを見つけよう。",
+        "sentences": [
+          {
+            "chunks": [
+              "そうたは、",
+              "帰りの会のあと、",
+              "ぼうしがないことに",
+              "気がつきました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "机の中には",
+              "えんぴつと",
+              "ノートがありました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "一人で探していたところから、友達が加わった変化が大切。",
+        "sentences": [
+          {
+            "chunks": [
+              "そうたが",
+              "校庭をさがしていると、",
+              "友だちのゆいが",
+              "いっしょにさがしてくれました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "二人は",
+              "すべり台の下も",
+              "見ました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "見つかったことと、お礼を言った結末を残そう。",
+        "sentences": [
+          {
+            "chunks": [
+              "ベンチの下に",
+              "ぼうしを見つけたそうたは、",
+              "ゆいに",
+              "ありがとうと",
+              "言いました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "空は",
+              "少しずつ",
+              "夕方の色に",
+              "なっていました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "ぼうしをなくしたそうたは、ゆいといっしょにさがして見つけ、ゆいにお礼を言った。",
+    "modelReason": "人物、困ったこと、友達の助け、結末をまとめた。空や探した場所の細かい説明は省ける。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "story-paper-bridge",
+    "title": "紙の橋のひみつ",
+    "genre": "story",
+    "level": 2,
+    "levelLabel": "★★ ふつう",
+    "target": 90,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "いつ、誰が、何をしたかをつかもう。",
+        "sentences": [
+          {
+            "chunks": [
+              "理科の時間に、",
+              "みおの班は",
+              "紙で橋を作ることに",
+              "なりました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "机の上には",
+              "白い紙が",
+              "三まいありました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "はじめの失敗が、次の工夫につながる。",
+        "sentences": [
+          {
+            "chunks": [
+              "みおが",
+              "平らな紙に",
+              "おもりをのせると、",
+              "橋が",
+              "すぐに曲がってしまいました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "みおは",
+              "小さな声で",
+              "「くやしいな」と",
+              "言いました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "工夫と結果をひとまとまりで残そう。",
+        "sentences": [
+          {
+            "chunks": [
+              "友だちの提案で",
+              "紙を折った橋を試すと、",
+              "前より多くの",
+              "おもりをのせられました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "班のみんなが",
+              "手をたたきました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "主人公の考えの変化が結末。",
+        "sentences": [
+          {
+            "chunks": [
+              "みおは、",
+              "うまくいかなかった理由を考え、",
+              "試し直すことも",
+              "大切だと",
+              "気づきました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "その日の",
+              "ノートに",
+              "橋の絵も",
+              "かきました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "紙の橋作りで失敗したみおは、友だちの提案で紙を折った橋を試し、前より多くのおもりをのせられた。みおは、失敗した理由を考えて試し直すことも大切だと気づいた。",
+    "modelReason": "最初の失敗、友達の提案、結果、みおの気づきを順番に整理している。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "story-class-news",
+    "title": "みんなの新聞",
+    "genre": "story",
+    "level": 3,
+    "levelLabel": "★★★ チャレンジ",
+    "target": 120,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "主人公の最初の考えを押さえる。",
+        "sentences": [
+          {
+            "chunks": [
+              "学級新聞を作る係になった",
+              "はるとは、",
+              "自分の好きな話題だけで",
+              "紙面をうめようとしました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "はるとは",
+              "見出しの文字を",
+              "大きく書きました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "他者の意見が、主人公の変化のきっかけになる。",
+        "sentences": [
+          {
+            "chunks": [
+              "原稿を読んだ係の友だちは、",
+              "ほかの人が知りたいことも",
+              "のせた方がよいと",
+              "伝えました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "はるとは",
+              "すぐには",
+              "返事ができませんでした。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "意見を受けて、主人公がどう行動したかを残そう。",
+        "sentences": [
+          {
+            "chunks": [
+              "はるとは",
+              "友だちと相談して",
+              "クラスに聞き取りを行い、",
+              "集めた意見から",
+              "記事を選び直しました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "休み時間に",
+              "いくつものメモが",
+              "集まりました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "行動の結果と心情・考えの変化をまとめる。",
+        "sentences": [
+          {
+            "chunks": [
+              "新聞を読んだ友だちが",
+              "楽しそうに話す姿を見て、",
+              "はるとは",
+              "読み手の気持ちを考える",
+              "大切さに気づきました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "次の新聞も",
+              "作りたいと思いました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "自分の好きな話題だけで学級新聞を作ろうとしたはるとは、友だちの意見を受け、クラスに聞き取りをして記事を選び直した。完成した新聞を楽しむ友だちを見て、読み手の気持ちを考えて作ることの大切さに気づいた。",
+    "modelReason": "初めの考えと最後の気づきの違いが伝わるように、助言と記事の選び直しをつないだ。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "opinion-shared-tools",
+    "title": "みんなの道具を大切に",
+    "genre": "opinion",
+    "level": 1,
+    "levelLabel": "★ やさしい",
+    "target": 50,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "筆者が何を提案しているかを見つけよう。",
+        "sentences": [
+          {
+            "chunks": [
+              "わたしは、",
+              "みんなで使う道具を",
+              "使ったあとに",
+              "元の場所へ戻すと",
+              "よいと思います。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "教室には",
+              "はさみや",
+              "のりがあります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "提案を支える理由を残そう。",
+        "sentences": [
+          {
+            "chunks": [
+              "元の場所に戻すと、",
+              "次に使う人が",
+              "すぐに見つけられるからです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "たとえば、",
+              "はさみをさがす時間が",
+              "少なくなります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "筆者の提案が繰り返されている。",
+        "sentences": [
+          {
+            "chunks": [
+              "だから、",
+              "使い終わった道具は",
+              "決めた場所へ戻すことを",
+              "心がけたいです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "自分から",
+              "始めたいです。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "みんなの道具は、次に使う人がすぐ見つけられるように、使い終わったら元の場所へ戻すとよい。",
+    "modelReason": "意見と理由をつなぎ、例や繰り返しを省いた。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "opinion-morning-reading",
+    "title": "朝の読書時間",
+    "genre": "opinion",
+    "level": 2,
+    "levelLabel": "★★ ふつう",
+    "target": 90,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "筆者の提案を押さえる。",
+        "sentences": [
+          {
+            "chunks": [
+              "わたしは、",
+              "朝の短い読書時間を",
+              "自分で選んだ本を読む",
+              "時間にしたいと思います。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "朝は",
+              "教室に",
+              "少しずつ人が",
+              "集まります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "一つ目の理由は、読むきっかけ。",
+        "sentences": [
+          {
+            "chunks": [
+              "自分で本を選ぶと、",
+              "読みたいと思う",
+              "きっかけを",
+              "見つけやすいからです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "物語を選ぶ人も",
+              "図鑑を選ぶ人も",
+              "いるでしょう。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "二つ目の理由は、友達との交流。",
+        "sentences": [
+          {
+            "chunks": [
+              "さらに、",
+              "読んだ本のことを",
+              "あとで友だちと話せば、",
+              "新しい本に出会う",
+              "きっかけにもなると思います。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "わたしは",
+              "友だちの紹介で",
+              "好きな本を",
+              "見つけたことがあります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "提案を支える二つの理由と結論をまとめよう。",
+        "sentences": [
+          {
+            "chunks": [
+              "このように、",
+              "朝の読書は",
+              "本との出会いを広げる",
+              "時間にできると",
+              "考えます。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "まずは",
+              "気になる一冊を",
+              "選んでみたいです。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "朝の読書は、自分で選んだ本を読む時間にしたい。読みたいと思うきっかけが見つかり、友だちと読んだ本について話すことで、新しい本との出会いも広がると思うからだ。",
+    "modelReason": "提案と二つの理由を残し、具体例は短くした。筆者の意見として表現している。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "opinion-school-festival",
+    "title": "学校の発表会を考える",
+    "genre": "opinion",
+    "level": 3,
+    "levelLabel": "★★★ チャレンジ",
+    "target": 120,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "筆者の中心となる意見をつかもう。",
+        "sentences": [
+          {
+            "chunks": [
+              "わたしは、",
+              "学校の発表会で",
+              "一人一人が参加の仕方を",
+              "選べるようにすることが",
+              "大切だと考えます。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "発表会には",
+              "さまざまな係が",
+              "あります。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "理由の中心は、得意なことを生かせること。",
+        "sentences": [
+          {
+            "chunks": [
+              "その理由は、",
+              "人前で話すことが得意な人だけでなく、",
+              "資料作りなどが得意な人も",
+              "力を生かせると",
+              "思うからです。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "たとえば、",
+              "絵や写真を使った資料を",
+              "工夫する係も考えられます。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "反対の見方と解決策も、筆者の考えの一部。",
+        "sentences": [
+          {
+            "chunks": [
+              "一方、",
+              "役割がかたよる心配もあるので、",
+              "希望を聞いたうえで",
+              "みんなで相談する必要が",
+              "あります。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "人数が多い係には",
+              "別の役割を提案しても",
+              "よいでしょう。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "意見、理由、心配への対策を一つのまとめにする。",
+        "sentences": [
+          {
+            "chunks": [
+              "このように、",
+              "参加方法を相談して決めれば、",
+              "一人一人が",
+              "発表会を支える",
+              "機会を持てると考えます。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "次の発表会で",
+              "話し合ってみたいです。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "学校の発表会では、一人一人が参加の仕方を選べるようにすることが大切だ。話すことや資料作りなどの得意な力を生かせるからだ。役割のかたよりを防ぐため、希望を聞いて相談し、全員が発表会を支える機会を持てるようにしたい。",
+    "modelReason": "意見、理由、反対の見方、解決策を残している。自分の賛否は入れない。",
+    "origin": "まなびたね オリジナル（架空の場面）"
+  },
+  {
+    "id": "length-library-50",
+    "title": "本の紹介カード（50字）",
+    "genre": "explain",
+    "level": 1,
+    "levelLabel": "★ やさしい",
+    "target": 50,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "活動の目的と、だれが何をしたかを残す。",
+        "sentences": [
+          {
+            "chunks": [
+              "ある学校の図書委員会は、",
+              "本を選ぶのに迷う人のために、",
+              "本を紹介するカードを",
+              "作る活動を始めました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "図書室の入口には",
+              "本だながいくつも",
+              "並んでいます。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "休み時間には",
+              "本を手に取っては",
+              "もどす人も",
+              "見られました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "カードの作り方と、結末を書かない工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "カードには、",
+              "本の題名と",
+              "どんな人におすすめかを",
+              "短く書き、",
+              "物語の結末は",
+              "書かないことにしました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "たとえば、",
+              "動物が好きな人や",
+              "冒険が好きな人向けと",
+              "書きました。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "カードの色や",
+              "文字の形は、",
+              "担当する人が",
+              "選びました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "読み手に合わせて伝えるための工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会では、",
+              "低学年の人にも伝わるよう、",
+              "むずかしい言葉を",
+              "やさしく言いかえ、",
+              "必要な場合は",
+              "読みがなをつけました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "友だちに",
+              "カードを読んでもらい、",
+              "分かりにくいところを",
+              "書き直しました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "実際に起きた変化。",
+        "sentences": [
+          {
+            "chunks": [
+              "完成したカードを",
+              "図書室に置くと、",
+              "それを見て",
+              "初めての本を手に取る人が",
+              "いました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "カードを見て",
+              "本を選んだ人から、",
+              "別のカードも読みたいという",
+              "声が出ました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "活動を通して分かったこと。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会は、",
+              "本の紹介を通して、",
+              "読み手を考えて",
+              "必要な情報を短く伝えることの",
+              "大切さを学びました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "次は",
+              "季節に合わせたカードも",
+              "作ることになりました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "図書委員会は、本を選ぶ人のために紹介カードを作り、読み手に合わせて短く伝える大切さを学んだ。",
+    "modelReason": "目的、活動、学んだことを優先し、具体例を思い切って省いた。",
+    "origin": "まなびたね オリジナル（架空の場面）",
+    "series": "library-card",
+    "challenge": true
+  },
+  {
+    "id": "length-library-100",
+    "title": "本の紹介カード（100字）",
+    "genre": "explain",
+    "level": 2,
+    "levelLabel": "★★ ふつう",
+    "target": 100,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "活動の目的と、だれが何をしたかを残す。",
+        "sentences": [
+          {
+            "chunks": [
+              "ある学校の図書委員会は、",
+              "本を選ぶのに迷う人のために、",
+              "本を紹介するカードを",
+              "作る活動を始めました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "図書室の入口には",
+              "本だながいくつも",
+              "並んでいます。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "休み時間には",
+              "本を手に取っては",
+              "もどす人も",
+              "見られました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "カードの作り方と、結末を書かない工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "カードには、",
+              "本の題名と",
+              "どんな人におすすめかを",
+              "短く書き、",
+              "物語の結末は",
+              "書かないことにしました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "たとえば、",
+              "動物が好きな人や",
+              "冒険が好きな人向けと",
+              "書きました。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "カードの色や",
+              "文字の形は、",
+              "担当する人が",
+              "選びました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "読み手に合わせて伝えるための工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会では、",
+              "低学年の人にも伝わるよう、",
+              "むずかしい言葉を",
+              "やさしく言いかえ、",
+              "必要な場合は",
+              "読みがなをつけました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "友だちに",
+              "カードを読んでもらい、",
+              "分かりにくいところを",
+              "書き直しました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "実際に起きた変化。",
+        "sentences": [
+          {
+            "chunks": [
+              "完成したカードを",
+              "図書室に置くと、",
+              "それを見て",
+              "初めての本を手に取る人が",
+              "いました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "カードを見て",
+              "本を選んだ人から、",
+              "別のカードも読みたいという",
+              "声が出ました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "活動を通して分かったこと。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会は、",
+              "本の紹介を通して、",
+              "読み手を考えて",
+              "必要な情報を短く伝えることの",
+              "大切さを学びました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "次は",
+              "季節に合わせたカードも",
+              "作ることになりました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "図書委員会は、本を選ぶのに迷う人のために紹介カードを作った。題名とおすすめする相手を短く書き、結末は書かず、低学年にも伝わる言葉にした。活動を通し、読み手に合わせて情報を伝える大切さを学んだ。",
+    "modelReason": "目的、カードの内容と工夫、学んだことを残した。色などの細部は省いた。",
+    "origin": "まなびたね オリジナル（架空の場面）",
+    "series": "library-card",
+    "challenge": true
+  },
+  {
+    "id": "length-library-200",
+    "title": "本の紹介カード（200字）",
+    "genre": "explain",
+    "level": 3,
+    "levelLabel": "★★★ チャレンジ",
+    "target": 200,
+    "paragraphs": [
+      {
+        "role": "はじめ",
+        "reason": "活動の目的と、だれが何をしたかを残す。",
+        "sentences": [
+          {
+            "chunks": [
+              "ある学校の図書委員会は、",
+              "本を選ぶのに迷う人のために、",
+              "本を紹介するカードを",
+              "作る活動を始めました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "図書室の入口には",
+              "本だながいくつも",
+              "並んでいます。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "休み時間には",
+              "本を手に取っては",
+              "もどす人も",
+              "見られました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "カードの作り方と、結末を書かない工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "カードには、",
+              "本の題名と",
+              "どんな人におすすめかを",
+              "短く書き、",
+              "物語の結末は",
+              "書かないことにしました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "たとえば、",
+              "動物が好きな人や",
+              "冒険が好きな人向けと",
+              "書きました。"
+            ],
+            "isKey": false
+          },
+          {
+            "chunks": [
+              "カードの色や",
+              "文字の形は、",
+              "担当する人が",
+              "選びました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "読み手に合わせて伝えるための工夫。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会では、",
+              "低学年の人にも伝わるよう、",
+              "むずかしい言葉を",
+              "やさしく言いかえ、",
+              "必要な場合は",
+              "読みがなをつけました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "友だちに",
+              "カードを読んでもらい、",
+              "分かりにくいところを",
+              "書き直しました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "中",
+        "reason": "実際に起きた変化。",
+        "sentences": [
+          {
+            "chunks": [
+              "完成したカードを",
+              "図書室に置くと、",
+              "それを見て",
+              "初めての本を手に取る人が",
+              "いました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "カードを見て",
+              "本を選んだ人から、",
+              "別のカードも読みたいという",
+              "声が出ました。"
+            ],
+            "isKey": false
+          }
+        ]
+      },
+      {
+        "role": "おわり",
+        "reason": "活動を通して分かったこと。",
+        "sentences": [
+          {
+            "chunks": [
+              "委員会は、",
+              "本の紹介を通して、",
+              "読み手を考えて",
+              "必要な情報を短く伝えることの",
+              "大切さを学びました。"
+            ],
+            "isKey": true
+          },
+          {
+            "chunks": [
+              "次は",
+              "季節に合わせたカードも",
+              "作ることになりました。"
+            ],
+            "isKey": false
+          }
+        ]
+      }
+    ],
+    "modelAnswer": "ある学校の図書委員会は、本を選ぶのに迷う人のために紹介カードを作る活動を始めた。カードには題名とおすすめする相手を短く書き、結末は書かないことにした。また、低学年にも伝わるように難しい言葉を言い換え、必要な場合は読みがなをつけた。完成したカードを見て初めての本を手に取る人もいた。委員会はこの活動を通し、読み手を考えて必要な情報を短く伝えることの大切さを学んだ。",
+    "modelReason": "目的、方法、低学年への工夫、結果、学びを残す。200字でも全ての具体例を写す必要はない。",
+    "origin": "まなびたね オリジナル（架空の場面）",
+    "series": "library-card",
+    "challenge": true
+  }
+]);
 /* DATA END */
 /* CORE START */
 
-const VERSION='2.1.0';
+const VERSION='2.2.0';
 const STORE_KEY='manabitane.yoyaku-navi.practice.v1';
 const ROLES=['はじめ','中','おわり'];
 const STEPS=['よむ','えらぶ','けずる','つなぐ','たしかめる'];
+const GENRES={
+ explain:{name:'説明文',roles:['はじめ','中','おわり'],hint:'はじめは話題、中は詳しい説明、おわりはまとめ。',key:'中心文',prompt:'何について、どんなことが説明されているか考えよう。',check:['大事な言葉が入っている','何が・どうしたが伝わる','自分の感想をまぜていない']},
+ story:{name:'物語文',roles:['きっかけ','出来事・変化','結末'],hint:'はじめの状況や困ったこと、出来事や気持ちの変化、結末を考えよう。',key:'大事な出来事',prompt:'主人公に起きたことと、考えや気持ちがどう変わったかに注目しよう。',check:['主人公ときっかけが分かる','大事な出来事と結末がつながる','本文にない出来事や感想をまぜていない']},
+ opinion:{name:'意見文',roles:['意見','理由・例','まとめ'],hint:'筆者の意見、理由や具体例、結論の関係を考えよう。',key:'意見・理由の文',prompt:'筆者の意見は何か、どんな理由でそう考えたのかを残そう。',check:['筆者の意見が伝わる','大切な理由や対策が入っている','自分の賛成・反対をまぜていない']}
+};
+const genreOf=t=>GENRES[t.genre]||GENRES.explain;
+const roleLabel=(t,role)=>genreOf(t).roles[ROLES.indexOf(role)]||'役割未選択';
+function filterLessons(texts,level,genre,query){const q=query.trim();return texts.filter(t=>(!level||t.level===level)&&(genre==='all'||(genre==='challenge'?t.challenge===true:(t.genre||'explain')===genre&&!t.challenge))&&(!q||t.title.includes(q)))}
+function relatedLessons(t,texts){return t.series?texts.filter(x=>x.series===t.series&&x.id!==t.id).sort((a,b)=>a.target-b.target):[]}
+const printLines=n=>Math.max(6,Math.ceil(n*1.15/26));
 const STEP_DESC=['段落の役割を考えよう','大切な文を見つけよう','なくても意味が通じる言葉をけずろう','自分の言葉で要約を書こう','読み返して仕上げよう'];
 const CONNECTORS=['また、','さらに、','一つ目は','二つ目は','つまり、','このように、'];
 const CHECK_LABELS=['大事な言葉が入っている','何が・どうしたが伝わる','自分の感想をまぜていない'];
@@ -1247,11 +2328,11 @@ const charCount=s=>Array.from(s.replace(/\s/gu,'')).length;
 const bounds=n=>[Math.ceil(n*0.7),Math.floor(n*1.15)];
 const inRange=(s,n)=>{const [lo,hi]=bounds(n);const c=charCount(s);return c>=lo&&c<=hi};
 function splitKeep(s,pattern){return s.match(pattern)||[s]}
-function parseCustom(raw,target){
- if(typeof raw!=='string'||raw.length>MAX_CUSTOM||![50,80,100,150].includes(target))return null;
+function parseCustom(raw,target,genre='explain'){
+ if(typeof raw!=='string'||raw.length>MAX_CUSTOM||![50,80,100,150,200].includes(target)||!Object.hasOwn(GENRES,genre))return null;
  const paras=raw.split(/\r\n|\r|\n/u).map(p=>p.trim()).filter(Boolean);
  if(!paras.length||paras.length>60||!paras.some(p=>/[^\s。！？、]/u.test(p)))return null;
- return {id:'custom',title:'先生の文章',custom:true,target,paragraphs:paras.map(p=>({role:null,sentences:splitKeep(p,/[^。！？]*[。！？]+|[^。！？]+$/gu).map(s=>({chunks:splitKeep(s,/[^、。！？]*[、。！？]+|[^、。！？]+$/gu),isKey:null}))})),modelAnswer:null};
+ return {id:'custom',title:'先生の文章',custom:true,target,genre,paragraphs:paras.map(p=>({role:null,sentences:splitKeep(p,/[^。！？]*[。！？]+|[^。！？]+$/gu).map(s=>({chunks:splitKeep(s,/[^、。！？]*[、。！？]+|[^、。！？]+$/gu),isKey:null}))})),modelAnswer:null};
 }
 function required(t,pi){return t.custom?1:Math.max(1,t.paragraphs[pi].sentences.filter(s=>s.isKey).length)}
 function emptyRun(t){return {roles:t.paragraphs.map(()=>null),choices:t.paragraphs.map(()=>[]),cut:[],summary:'',checks:[false,false,false],roleChecked:false,keyChecked:false,step:0,maxReached:0,done:false}}
@@ -1321,7 +2402,7 @@ function App(){
  useEffect(()=>{let active=true;const show=()=>{if(active)setOfflineState(navigator.serviceWorker?.controller?.scriptURL===new URL('./sw.js',document.baseURI).href?'ready':'online')};if(!('serviceWorker' in navigator)){setOfflineState('unsupported');return}navigator.serviceWorker.addEventListener('controllerchange',show);navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(show).catch(()=>{if(active)setOfflineState('unsupported')});const timeout=setTimeout(show,10000);return()=>{active=false;clearTimeout(timeout);navigator.serviceWorker.removeEventListener('controllerchange',show)}},[]);
  const [records,setRecords]=useState(initial.records),[blocked,setBlocked]=useState(initial.blocked),[notice,setNotice]=useState(initial.notice);
  const [lesson,setLesson]=useState(null),[run,setRun]=useState(null);
- const [filter,setFilter]=useState(0),[query,setQuery]=useState(''),[customRaw,setCustomRaw]=useState(''),[customTarget,setCustomTarget]=useState(100),[customError,setCustomError]=useState('');
+ const [filter,setFilter]=useState(0),[genreFilter,setGenreFilter]=useState('all'),[customGenre,setCustomGenre]=useState('explain'),[query,setQuery]=useState(''),[customRaw,setCustomRaw]=useState(''),[customTarget,setCustomTarget]=useState(100),[customError,setCustomError]=useState('');
  const [name,setName]=useState(''),[printMode,setPrintMode]=useState('answer'),[message,setMessage]=useState('');
  const editorRef=useRef(null),importRef=useRef(null);
  const screen=lesson?(run.done?'done':'practice'):'home';
@@ -1342,7 +2423,7 @@ function App(){
  function home(){if(lesson?.custom){if(!confirm('先生の文章と要約は保存されません。教材一覧に戻りますか？'))return;setCustomRaw('')}setLesson(null);setRun(null);setName('');setMessage('')}
  function restart(){if(confirm('この教材の練習記録を最初からやり直しますか？'))start(lesson,true)}
  function jump(i){if(i<=run.maxReached&&i<=maxValidStep(lesson,run))apply({...run,step:i,done:false})}
- function startCustom(){const t=parseCustom(customRaw,customTarget);if(!t){setCustomError('文章を入力してください（60段落以内・12,000文字以内）。');return}setCustomError('');start(t)}
+ function startCustom(){const t=parseCustom(customRaw,customTarget,customGenre);if(!t){setCustomError('文章を入力してください（60段落以内・12,000文字以内）。');return}setCustomError('');start(t)}
  function print(mode){ReactDOM.flushSync(()=>setPrintMode(mode));window.print()}
  async function copy(){try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(run.summary);setMessage('コピーしました。')}catch(e){setMessage('コピーできませんでした。要約文を長押し、または選択してコピーしてください。')}}
  function insert(word){const el=editorRef.current;const a=el?.selectionStart??run.summary.length,b=el?.selectionEnd??a;
@@ -1358,7 +2439,7 @@ function App(){
    }catch(err){setMessage('復元できません：'+err.message+'。現在の記録は変更していません。')}
  }
  const countDone=TEXTS.filter(t=>records[t.id]?.done).length;
- const filtered=TEXTS.filter(t=>(!filter||t.level===filter)&&(!query.trim()||t.title.includes(query.trim())));
+ const filtered=filterLessons(TEXTS,filter,genreFilter,query);
  const statusNotice=notice&&<p role="status" className="hint warning">{notice}</p>;
  const header=<header className="mast"><div><div className="wordmark">まなびたね｜国語</div><div className="brand">要約ナビ</div></div><div className="row">{lesson&&<button className="btn quiet" onClick={home}>教材一覧へ</button>}<span className="muted">v{VERSION}</span></div></header>;
  const footer=<footer className="footer">「あったらいいのに」を、作ってる。<br/>© 2026 野村晃一 All rights reserved.</footer>;
@@ -1367,26 +2448,26 @@ function App(){
    <section className="hero"><div className="eyebrow">文章を読む力・まとめる力</div><h1 tabIndex="-1" data-page-heading>大事なことを、<br/>自分の言葉で。</h1><p>5つのステップで、文章の中心を見つけて要約しよう。</p><ol className="path">{STEPS.map((x,i)=><li key={x}>{i+1} {x}</li>)}</ol></section>
    {statusNotice}
    <section className="panel"><div className="row between"><h2>れんしゅうする文章</h2><span className="status">完成 {countDone} / {TEXTS.length}</span></div>
-   <div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
+   <div className="filter" role="group" aria-label="文章の種類でえらぶ">{[['all','すべての文章'],['explain','説明文'],['story','物語文'],['opinion','意見文'],['challenge','文字数チャレンジ']].map(([id,label])=><button key={id} className="btn toggle" aria-pressed={genreFilter===id} onClick={()=>setGenreFilter(id)}>{label}</button>)}</div><div className="filter" role="group" aria-label="難しさでえらぶ">{['すべて','★ やさしい','★★ ふつう','★★★ チャレンジ'].map((x,i)=><button key={x} className="btn toggle" aria-pressed={filter===i} onClick={()=>setFilter(i)}>{x}</button>)}</div>
    <label className="sr-only" htmlFor="lesson-search">教材名で検索</label><input className="field" type="search" id="lesson-search" placeholder="教材名でさがす" value={query} onChange={e=>setQuery(e.target.value)}/>
    <p className="muted" aria-live="polite" style={{marginTop:8}}>{filtered.length}件の文章</p>
-   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}</span><strong>{t.title}</strong><small>{t.target}字くらい・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
+   <div className="lesson-grid">{filtered.map(t=>{const r=records[t.id];return <button key={t.id} className="lesson" onClick={()=>start(t)}><span className="tag">{t.levelLabel}・{t.challenge?'文字数チャレンジ':genreOf(t).name}</span><strong>{t.title}</strong><small>{t.target}字くらい・{t.paragraphs.length}段落</small><span className="status">{r?.done?'完成・見直す':r?'つづきから':'はじめる'}</span></button>})}</div>
    {!filtered.length&&<p className="hint">当てはまる教材がありません。検索条件を変えてね。</p>}</section>
-   <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
+   <details className="panel"><summary><strong>先生の文章でれんしゅうする</strong></summary><div className="stack" style={{marginTop:14}}><p className="muted">段落ごとに改行してください。貼り付けた文章と要約はこの画面内だけで使い、自動保存・外部送信はしません。個人情報や利用許諾のない文章の公開・共有は避けてください。</p><label htmlFor="custom">文章（60段落・12,000文字以内）</label><textarea className="field" rows="6" id="custom" value={customRaw} maxLength={MAX_CUSTOM} onChange={e=>setCustomRaw(e.target.value)} placeholder="ここに文章を貼り付けてください。"/><span className="muted">文章の種類</span><div className="filter" role="group" aria-label="先生の文章の種類">{Object.entries(GENRES).map(([id,g])=><button key={id} className="btn toggle" aria-pressed={customGenre===id} onClick={()=>setCustomGenre(id)}>{g.name}</button>)}</div><span className="muted">目標文字数</span><div className="filter" role="group" aria-label="目標文字数">{[50,80,100,150,200].map(n=><button key={n} className="btn toggle" aria-pressed={customTarget===n} onClick={()=>setCustomTarget(n)}>{n}字</button>)}</div>{customError&&<p role="alert" className="hint warning">{customError}</p>}<button className="btn primary" onClick={startCustom}>この文章ではじめる</button></div></details>
    <details className="panel"><summary><strong>先生・保護者向け｜使い方と保存</strong></summary><div className="stack" style={{marginTop:14}}><p>段落の役割、中心文、不要な表現、文章のつなぎ方、読み直しを順に練習します。模範要約は一例です。内容の正確さは文章と照らして確かめてください。</p><p className="muted">標準教材の記録は同じブラウザー・端末に保存します。共有端末では個人情報を入力しないでください。名前と先生の文章は保存しません。バックアップには標準教材の要約が含まれます。</p><div className="row"><button className="btn" onClick={()=>downloadJson(encodeStore(records))}>記録を書き出す（JSON）</button><button className="btn" onClick={()=>importRef.current.click()}>記録を読み込む（JSON）</button><input type="file" accept=".json,application/json" ref={importRef} hidden onChange={importFile}/>{blocked&&<button className="btn" onClick={()=>{try{const raw=localStorage.getItem(STORE_KEY);if(raw)downloadJson(raw);else setMessage('保存済みデータはありません。')}catch(e){setMessage('元の保存データを読み出せません。')}}}>元の保存データを保全</button>}<button className="btn" onClick={()=>{if(confirm('この端末の要約ナビの記録をすべて削除しますか？ 必要なら先に書き出してください。')){if(persist({},true))setMessage('端末の記録を消しました。');else setMessage('削除に失敗しました。現在の記録は変更していません。')}}}>端末の記録を消す</button></div>{live}<p className="muted">{offlineState==='ready'?'この端末にオフライン用データを準備しました。次回から通信がなくても練習できます（ブラウザーのキャッシュが残っている場合）。':offlineState==='checking'?'オフライン用データの準備状況を確認中です。':offlineState==='unsupported'?'この環境ではオフライン準備を利用できません。通信できる状態で使ってください。':'オフライン準備中、または未完了です。通信を保ったまま、しばらくして再読み込みしてください。'} 標準教材の無料機能はそのまま利用できます。</p></div></details>{footer}</main>;
- const t=lesson,r=run,step=r.step,allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=bounds(t.target);
+ const t=lesson,r=run,step=r.step,g=genreOf(t),related=relatedLessons(t,TEXTS),allChunks=chunksFor(t,r),remain=allChunks.filter(c=>!r.cut.includes(c.id)),remaining=charCount(remain.map(c=>c.text).join('')),count=charCount(r.summary),[lo,hi]=bounds(t.target);
  const rangeOk=inRange(r.summary,t.target),roleCorrect=!t.custom&&r.roles.every((x,i)=>x===t.paragraphs[i].role),keyCorrect=!t.custom&&r.choices.every((xs,i)=>xs.length===required(t,i)&&xs.every(si=>t.paragraphs[i].sentences[si].isKey));
  const countInfo=<div className="stack"><div className="row between"><span className="counter">{count}字</span><span className="muted">目安 {lo}〜{hi}字（目標 {t.target}字）</span></div><meter className="meter" min="0" max={Math.max(hi,count,1)} low={lo} high={hi} optimum={t.target} value={count} aria-label="要約の文字数"/><p className="muted" aria-live="polite">{rangeOk?'目安の範囲です。':count<lo?'もう少し大切なことを書こう。':'短くできるところを探そう。'} 空白・改行は数えず、句読点は数えます。</p></div>;
- const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. 中心文に線を引き、いらない言葉を考えよう</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:6},(_,i)=><div key={i}/>)}</div><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">□ 大事な言葉　□ 何が・どうした　□ 感想を入れていない</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
- return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
- {r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p></details>}</>:<>
+ const paper=<section className="print-only" aria-hidden="true"><h1>要約ワークシート｜{t.title}</h1><p className="paper-meta">年　　組　　名前（{name||'　　　　　　　　　'}）　　目標 {t.target}字</p>{printMode==='worksheet'?<><h2>1. 文章を読もう</h2>{t.paragraphs.map((p,pi)=><p key={pi} className="paper-para">【{pi+1}】 {p.sentences.map(s=>s.chunks.join('')).join('')}</p>)}<h2>2. {g.key}に線を引き、いらない言葉を考えよう</h2><h2>3. 要約を書こう（{lo}〜{hi}字）</h2><div className="paper-lines">{Array.from({length:printLines(t.target)},(_,i)=><div key={i}/>)}</div><p className="paper-foot">{g.check.map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>:<><h2>わたしの要約</h2><p className="paper-answer">{r.summary}</p><p>文字数：{count}字</p><p className="paper-foot">{g.check.map((x,i)=><React.Fragment key={i}>□ {x}　</React.Fragment>)}</p></>}<p className="paper-foot">まなびたね｜要約ナビ</p></section>;
+ return <>{paper}<main className="app-shell practice">{header}{statusNotice}<div className="row between" style={{marginBottom:12}}><div className="lesson-title"><strong>{t.title}</strong><div className="muted">目標 {t.target}字・{t.custom?'この画面のみ':'端末に途中保存'}</div><div className="muted">{t.challenge?'文字数チャレンジ':g.name}{t.origin?'・書き下ろし':''}</div></div><button className="btn quiet" onClick={restart}>やり直す</button></div>
+ {r.done?<><section className="hero"><span className="eyebrow">5ステップ 完成</span><h1 data-page-heading tabIndex="-1">要約、かんせい！</h1><p>{t.title} を {count}字にまとめたね。</p></section><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p>{countInfo}<div className="row"><button className="btn primary" onClick={copy}>コピー</button><button className="btn" onClick={()=>jump(3)}>要約を直す</button><button className="btn" onClick={home}>別の教材へ</button></div>{live}</section>{t.modelAnswer&&<details className="panel"><summary><strong>要約の例を見る（{charCount(t.modelAnswer)}字）</strong></summary><p className="paragraph">{t.modelAnswer}</p><p className="muted">書き方は一つではありません。大切な内容が伝わっているか比べよう。</p>{t.modelReason&&<div className="hint" style={{marginTop:12}}><strong>まとめ方のポイント</strong><p>{t.modelReason}</p></div>}</details>}{related.length>0&&<section className="panel stack"><h2>同じ文章を、別の長さでまとめる</h2><p className="muted">長さによって残す内容がどう変わるか比べよう。それぞれの記録は別々に保存されるよ。</p><div className="row">{related.map(x=><button className="btn" key={x.id} onClick={()=>start(x)}>{x.target}字に挑戦{records[x.id]?.done?'（完成済み）':''}</button>)}</div></section>}</>:<>
  <nav className="step-nav" aria-label="要約の5ステップ">{STEPS.map((x,i)=><button key={x} className="step-btn" aria-current={step===i?'step':undefined} disabled={i>r.maxReached||i>maxValidStep(t,r)} onClick={()=>jump(i)}><b>{i+1}</b><span>{x}</span></button>)}</nav>
  <div className="step-head"><div className="wordmark">STEP {step+1} / 5</div><h1 tabIndex="-1" data-page-heading>{STEPS[step]}</h1><p>{STEP_DESC[step]}</p></div>
- {step===0&&<><p className="hint">段落ごとに「はじめ・中・おわり」からえらぼう。まちがえても選び直せるよ。</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><h3>段落 {pi+1}</h3><p className="paragraph">{p.sentences.map(s=>s.chunks.join('')).join('')}</p><div className="choice-group" role="group" aria-label={'段落 '+(pi+1)+' の役割'}>{ROLES.map(role=><button key={role} className="btn toggle" aria-pressed={r.roles[pi]===role} onClick={()=>apply(pickRole(t,r,pi,role))}>{r.roles[pi]===role?'✓ ':''}{role}</button>)}</div>{r.roleChecked&&!t.custom&&<p className={'hint '+(r.roles[pi]===p.role?'good':'warning')} style={{marginTop:10,marginBottom:0}}>{r.roles[pi]===p.role?'正解！':'もう一度考えよう。'}</p>}</section>)}{t.custom?<p className="muted">先生の文章に自動の正解はありません。自分で考えよう。</p>:<><button className="btn primary" disabled={!ready(t,r,0)} onClick={()=>apply({...r,roleChecked:true})}>こたえ合わせ</button>{r.roleChecked&&<p className={'hint '+(roleCorrect?'good':'warning')} role="status" style={{marginTop:10}}>{roleCorrect?'ぜんぶ正解！':'はじめは話題、中は詳しい説明、おわりはまとめ。もう一度えらび直そう。'}</p>}</>}</>}
- {step===1&&<><p className="hint">各段落で大切な文をえらぼう。必要な文の数は段落ごとに表示されるよ。</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><div className="row between"><h3>段落 {pi+1}・{r.roles[pi]||'役割未選択'}</h3><span className="status">{r.choices[pi].length} / {required(t,pi)}文</span></div><div className="sentences" role="group" aria-label={'段落 '+(pi+1)+' の中心文'}>{p.sentences.map((s,si)=>{const chosen=r.choices[pi].includes(si),suggested=r.keyChecked&&!t.custom&&s.isKey;return <button key={si} className="btn sentence" aria-pressed={chosen} onClick={()=>apply(pickKey(t,r,pi,si))}>{(chosen||suggested)&&<span className="marker">{chosen?'✓ 選択中 ':''}{suggested?'★ 中心文の例':''}</span>}{s.chunks.join('')}</button>})}</div></section>)}{!t.custom&&<><button className="btn primary" disabled={!ready(t,r,1)} onClick={()=>apply({...r,keyChecked:true})}>中心文の例を確かめる</button>{r.keyChecked&&<p className="hint" role="status" style={{marginTop:10}}>{keyCorrect?'中心文の例と同じだね！':'★が中心文の例。別の文を選んだ理由も考えてみよう。'}</p>}</>}</>}
+ {step===0&&<><p className="hint">段落ごとに「{g.roles.join('・')}」からえらぼう。{g.prompt}</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><h3>段落 {pi+1}</h3><p className="paragraph">{p.sentences.map(s=>s.chunks.join('')).join('')}</p><div className="choice-group" role="group" aria-label={'段落 '+(pi+1)+' の役割'}>{ROLES.map(role=><button key={role} className="btn toggle" aria-pressed={r.roles[pi]===role} onClick={()=>apply(pickRole(t,r,pi,role))}>{r.roles[pi]===role?'✓ ':''}{roleLabel(t,role)}</button>)}</div>{r.roleChecked&&!t.custom&&<p className={'hint '+(r.roles[pi]===p.role?'good':'warning')} style={{marginTop:10,marginBottom:0}}>{r.roles[pi]===p.role?'正解！':'もう一度考えよう。'}</p>}</section>)}{t.custom?<p className="muted">先生の文章に自動の正解はありません。自分で考えよう。</p>:<><button className="btn primary" disabled={!ready(t,r,0)} onClick={()=>apply({...r,roleChecked:true})}>こたえ合わせ</button>{r.roleChecked&&<p className={'hint '+(roleCorrect?'good':'warning')} role="status" style={{marginTop:10}}>{roleCorrect?'ぜんぶ正解！':g.hint+' もう一度えらび直そう。'}</p>}</>}</>}
+ {step===1&&<><p className="hint">各段落で{g.key}をえらぼう。{g.prompt} 必要な文の数は段落ごとに表示されるよ。</p>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><div className="row between"><h3>段落 {pi+1}・{roleLabel(t,r.roles[pi])}</h3><span className="status">{r.choices[pi].length} / {required(t,pi)}文</span></div><div className="sentences" role="group" aria-label={'段落 '+(pi+1)+' の'+g.key}>{p.sentences.map((s,si)=>{const chosen=r.choices[pi].includes(si),suggested=r.keyChecked&&!t.custom&&s.isKey;return <button key={si} className="btn sentence" aria-pressed={chosen} onClick={()=>apply(pickKey(t,r,pi,si))}>{(chosen||suggested)&&<span className="marker">{chosen?'✓ 選択中 ':''}{suggested?'★ '+g.key+'の例':''}</span>}{s.chunks.join('')}</button>})}</div>{r.keyChecked&&p.reason&&<p className="hint" style={{marginTop:10,marginBottom:0}}><strong>選ぶ理由：</strong>{p.reason}</p>}</section>)}{!t.custom&&<><button className="btn primary" disabled={!ready(t,r,1)} onClick={()=>apply({...r,keyChecked:true})}>{g.key}の例を確かめる</button>{r.keyChecked&&<p className="hint" role="status" style={{marginTop:10}}>{keyCorrect?g.key+'の例と同じだね！':'★が'+g.key+'の例。別の文を選んだ理由も考えてみよう。'}</p>}</>}</>}
  {step===2&&<><p className="hint">なくても意味が伝わる言葉をタップ。取り消し線の言葉をもう一度タップすると戻せるよ。</p><div className="row between" style={{marginBottom:12}}><span className="counter">のこり {remaining}字</span><button className="btn quiet" onClick={()=>apply(checkedRun(t,{...r,cut:[],checks:[false,false,false],done:false,maxReached:2,step:2}))}>全部もどす</button></div>{t.paragraphs.map((p,pi)=><section className="panel" key={pi}><h3>段落 {pi+1}</h3><div className="chunk-grid">{allChunks.filter(c=>c.pi===pi).map(c=><button className="btn chunk" key={c.id} aria-pressed={r.cut.includes(c.id)} aria-label={c.text+(r.cut.includes(c.id)?'、削除済み、戻す':'、削る')} onClick={()=>apply(toggleCut(t,r,c.id))}>{c.text}</button>)}</div></section>)}{!ready(t,r,2)&&<p className="hint warning">少なくとも一つ、大切な言葉を残してね。</p>}</>}
- {step===3&&<><p className="hint">残した言葉を参考に、自分の言葉で文をつなごう。言葉をタップすると入力欄のカーソル位置に入るよ。</p><div className="editor-grid"><section className="panel"><h2>のこした言葉</h2>{t.paragraphs.map((p,pi)=><div key={pi} style={{marginTop:12}}><h3>段落 {pi+1}</h3><div className="chunk-grid">{remain.filter(c=>c.pi===pi).map(c=><button key={c.id} className="btn chunk" onClick={()=>insert(c.text)}>{c.text}</button>)}</div></div>)}</section><section className="panel stack"><label htmlFor="summary"><strong>要約を書こう</strong></label><div className="row">{CONNECTORS.map(w=><button className="btn quiet" key={w} onClick={()=>insert(w)}>{w}</button>)}</div><textarea id="summary" ref={editorRef} className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))} placeholder="自分の言葉でまとめよう。"/>{countInfo}</section></div></>}
- {step===4&&<><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p><button className="btn" onClick={()=>jump(3)}>書き直す</button>{countInfo}</section><section className="panel"><h2>最後のチェック</h2>{CHECK_LABELS.map((label,i)=><label className="check-row" key={i}><input type="checkbox" checked={r.checks[i]} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted" style={{marginTop:10}}>自分で読み返すためのチェックだよ。機械による文章の採点ではありません。</p></section><div className="footer-nav"><button className="btn" onClick={()=>jump(3)}>まえへ</button><button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>かんせい！</button></div></>}
+ {step===3&&<><p className="hint">{g.prompt} 残した言葉を参考に、自分の言葉で文をつなごう。言葉をタップすると入力欄のカーソル位置に入るよ。</p><div className="editor-grid"><section className="panel"><h2>のこした言葉</h2>{t.paragraphs.map((p,pi)=><div key={pi} style={{marginTop:12}}><h3>段落 {pi+1}</h3><div className="chunk-grid">{remain.filter(c=>c.pi===pi).map(c=><button key={c.id} className="btn chunk" onClick={()=>insert(c.text)}>{c.text}</button>)}</div></div>)}</section><section className="panel stack"><label htmlFor="summary"><strong>要約を書こう</strong></label><div className="row">{CONNECTORS.map(w=><button className="btn quiet" key={w} onClick={()=>insert(w)}>{w}</button>)}</div><textarea id="summary" ref={editorRef} className="field editor" value={r.summary} maxLength={MAX_SUMMARY} onChange={e=>apply(editSummary(t,r,e.target.value))} placeholder="自分の言葉でまとめよう。"/>{countInfo}</section></div></>}
+ {step===4&&<><section className="panel stack"><h2>わたしの要約</h2><p className="result-text">{r.summary}</p><button className="btn" onClick={()=>jump(3)}>書き直す</button>{countInfo}</section><section className="panel"><h2>最後のチェック</h2>{g.check.map((label,i)=><label className="check-row" key={i}><input type="checkbox" checked={r.checks[i]} onChange={e=>apply({...r,checks:r.checks.map((c,j)=>j===i?e.target.checked:c)})}/><span>{label}</span></label>)}<p className="muted" style={{marginTop:10}}>自分で読み返すためのチェックだよ。機械による文章の採点ではありません。</p></section><div className="footer-nav"><button className="btn" onClick={()=>jump(3)}>まえへ</button><button className="btn primary" disabled={!ready(t,r,4)} onClick={()=>apply({...r,done:true})}>かんせい！</button></div></>}
  {step<4&&<div className="footer-nav"><button className="btn" disabled={!step} onClick={()=>jump(step-1)}>まえへ</button><button className="btn primary" disabled={!ready(t,r,step)} onClick={()=>apply(nextStep(t,r))}>つぎへ</button></div>}</>}
  <details className="panel" style={{marginTop:16}}><summary><strong>印刷・先生向け</strong></summary><div className="stack" style={{marginTop:12}}><label htmlFor="print-name">名前（印刷用・任意、保存しません）</label><input type="text" id="print-name" className="field" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/><div className="row"><button className="btn" onClick={()=>print('worksheet')}>空欄ワークシートを印刷</button><button className="btn" disabled={!count} onClick={()=>print('answer')}>書いた要約を印刷</button></div>{t.id==='shingou'&&<p className="muted">内容確認：<a href="https://www.npa.go.jp/bureau/traffic/20241101kyousoku.pdf#page=13" target="_blank" rel="noreferrer">警察庁「交通の方法に関する教則」</a>（2026-12-07 確認）</p>}</div></details>{footer}</main></>;
 }
