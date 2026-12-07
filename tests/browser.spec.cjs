@@ -57,3 +57,7 @@ test('exam hides examples until submission, enforces length, and restores review
  await page.reload();await page.getByRole('button',{name:/観察記録の役割/}).click();await expect(page.getByRole('heading',{name:'発展問題 かんせい！'})).toBeVisible();
  await page.getByRole('button',{name:'解答を推敲する'}).click();await expect(page.getByRole('heading',{name:/模範要約/})).toHaveCount(0);await expect(input).not.toHaveValue('');
 });
+
+test('skill pathways filter existing lessons and can reset without losing records',async({page})=>{
+ await page.goto('./');await expect(page.locator('.lesson')).toHaveCount(27);const group=page.getByRole('group',{name:'練習したい力'});await expect(group.getByRole('button')).toHaveCount(4);await group.getByRole('button',{name:/自分の言葉でつなぐ/}).click();await expect(page.locator('.lesson')).toHaveCount(3);await expect(page.getByRole('button',{name:/紙の橋のひみつ/})).toBeVisible();await page.getByRole('button',{name:'技能のしぼりこみを解除'}).click();await expect(page.locator('.lesson')).toHaveCount(27);
+});
