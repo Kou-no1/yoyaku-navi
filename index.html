@@ -3158,7 +3158,7 @@ function App(){
  function chooseSkill(id){setSkillFilter(id);setFilter(0);setGenreFilter('all');setQuery('');requestAnimationFrame(()=>document.getElementById('lesson-list')?.scrollIntoView({block:'start'}))}
  const statusNotice=notice&&<p role="status" className="hint warning">{notice}</p>;
  const header=<header className="mast"><div><div className="wordmark">まなびたね｜国語</div><div className="brand">要約ナビ</div></div><div className="row">{lesson&&<button className="btn quiet" onClick={home}>教材一覧へ</button>}<span className="muted">v{VERSION}</span></div></header>;
- const footer=<footer className="footer">「あったらいいのに」を、作ってる。<br/>© 2026 野村晃一 All rights reserved.</footer>;
+ const footer=<footer className="footer">「あったらいいのに」を、作ってる。<br/>© 2026 まなびたね All rights reserved.</footer>;
  const live=<p className="muted" role="status" aria-live="polite">{message}</p>;
  if(!lesson)return <main className="app-shell">{header}
    <section className="hero"><div className="eyebrow">文章を読む力・まとめる力</div><h1 tabIndex="-1" data-page-heading>大事なことを、<br/>自分の言葉で。</h1><p>5つのステップで、文章の中心を見つけて要約しよう。</p><ol className="path">{STEPS.map((x,i)=><li key={x}>{i+1} {x}</li>)}</ol></section>
